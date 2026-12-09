@@ -1,0 +1,7 @@
+# Exclude raw Chinese source PDFs, print materials, release archives, and local agent metadata
+*.pdf
+宣传物料/
+release/
+.agents/
+.DS_Store
+Thumbs.db

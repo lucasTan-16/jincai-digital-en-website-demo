@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>金财数科英文官网 V1 Demo — 高管审阅与决策简报</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --blue: #165dff;
+      --blue-tint: #eef4ff;
+      --slate: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+      --amber-text: #92400e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 31, 58, 0.96);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-outline { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
+
+    .sheet {
+      max-width: 960px;
+      margin: 2rem auto;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+      overflow: hidden;
+    }
+
+    .cover {
+      background: linear-gradient(135deg, #091930 0%, #123163 100%);
+      color: #fff;
+      padding: 2.5rem 2.75rem;
+    }
+
+    .cover-tag {
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.9rem;
+    }
+
+    .cover h1 {
+      margin: 0 0 0.6rem;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+
+    .cover p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-top: 1.35rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .content {
+      padding: 2.25rem 2.75rem 2.75rem;
+    }
+
+    section {
+      margin-bottom: 2.25rem;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      color: var(--navy);
+      padding-left: 0.75rem;
+      border-left: 4px solid var(--blue);
+    }
+
+    h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    p { margin: 0 0 0.75rem; color: var(--slate); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem;
+      background: #fcfdff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--blue-tint);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .decision-card {
+      border: 1px solid var(--amber-border);
+      background: var(--amber-bg);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .decision-card h3 {
+      color: var(--amber-text);
+      margin-bottom: 0.4rem;
+    }
+
+    .decision-card ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.25rem;
+      color: #451a03;
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    @media print {
+      body { background: #fff; font-size: 12.5px; }
+      .toolbar { display: none; }
+      .sheet { margin: 0; border: 0; box-shadow: none; max-width: 100%; }
+      .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th, .decision-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      section, .decision-card, tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>高管汇报版（非技术说明书）</strong> · 金财数科英文官网 V1 Demo</div>
+    <div class="toolbar-actions">
+      <a class="btn btn-outline" href="../site/index.html" target="_blank" rel="noopener">打开英文官网 Demo</a>
+      <button type="button" class="btn btn-primary" onclick="window.print()">打印 / 导出为 PDF</button>
+    </div>
+  </div>
+
+  <article class="sheet">
+    <header class="cover">
+      <span class="cover-tag">EXECUTIVE REVIEW &amp; DECISION BRIEF</span>
+      <h1>金财数科英文官网（V1 Demo）高管审阅与决策简报</h1>
+      <p>基于现有中文官网（www.jcsk100.com）与最新海外税/集团方案重塑国际化 B2B 形象，同步汇报技术选型（STAR）、演示导览与需管理层拍板的 5 项决策。</p>
+      <div class="cover-meta">
+        <span><strong>汇报日期：</strong>2026-12-09</span>
+        <span><strong>Demo 入口：</strong>site/index.html（本地双击直接演示）</span>
+        <span><strong>当前阶段：</strong>V1 原型审阅 → 待拍板后进入 V1.5 正式上线</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <section>
+        <h2>一、核心思路：我们没有把中文官网“简单机翻”</h2>
+        <div class="grid-3">
+          <div class="box">
+            <h3>1. 业务重心国际化聚焦</h3>
+            <p>把最具国际竞争力的 <strong>全球电子发票（OpenPeppol AP/SMP）</strong>、<strong>全球间接税/直接税</strong>、<strong>BEPS 2.0 支柱二</strong> 置顶，同时保留大企业中国税务共享与 API 底座；主动剔除餐饮桌牌、有赞门店、国内代记账等下沉彩页内容。</p>
+          </div>
+          <div class="box">
+            <h3>2. 现代化 B2B 科技呈现</h3>
+            <p>淘汰原 PDF 低清中文截图与带第三方水印架构图，以国际财税科技审美全英文重绘 <code>1+2+N</code> 架构、三级数据合规库与海外五步建设路径。</p>
+          </div>
+          <div class="box">
+            <h3>3. 严守事实与合规底线</h3>
+            <p>不编造任何未知数据或客户背书；所有口径冲突或缺失项（英文简称、海外邮箱、覆盖国家数等）均在 Demo 中清晰标注 <strong>[Placeholder / TBD]</strong>。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>二、5 分钟 Demo 演示导览（建议向领导展示顺序）</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">演示页面</th>
+              <th style="width: 28%;">页面核心定位</th>
+              <th>汇报讲解要点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Home 首页</strong></td>
+              <td>国际化第一印象与信任背书</td>
+              <td>首屏呈现“AI 驱动全球电票与跨法域合规平台”与 <code>1+2+N</code> 蓝图；紧接亮出 <strong>OpenPeppol AP/SMP</strong>、<strong>11 项 ISO 认证</strong>、<strong>CMMI-5</strong> 三张国际名片及 6 大核心能力。</td>
+            </tr>
+            <tr>
+              <td><strong>2. Products 产品</strong></td>
+              <td>全球合规 + 在华底座双轮产品体系</td>
+              <td>通过 6 个可切换选项卡展示：全球电票、全球间接税、直接税与支柱二、AI 财税知识库、大企业中国税务共享（36 税区申报）、税企 API 与出口退税（38 项业务）。</td>
+            </tr>
+            <tr>
+              <td><strong>3. Solutions 方案</strong></td>
+              <td>跨国治理方法论与脱敏场景</td>
+              <td>重点讲清 <strong>跨境三级数据合规库</strong>（国家本地库→区域中心库→总部全球库）与 <strong>海外五步落地路径</strong>；展示按领域筛选的行业方案及 4 个匿名行业落地实践。</td>
+            </tr>
+            <tr>
+              <td><strong>4. About 关于</strong></td>
+              <td>企业实力与精选合规资质</td>
+              <td>说明 2021 年北京成立背景与“咨询+软件+运维”模式；集中呈现经过严格筛选后的国际通行认证，坦诚列出待锁定的团队与分支口径。</td>
+            </tr>
+            <tr>
+              <td><strong>5. Contact 联系</strong></td>
+              <td>海外沟通转化闭环</td>
+              <td>展示官方联系占位与 5 步交付流程，配备本地交互表单原型（校验后一键生成英文邮件草稿），并在底部汇总所有待公司确认清单。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>三、技术选型说明（STAR 法则）</h2>
+        <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+          <div class="box">
+            <h3>S · 背景现状</h3>
+            <p>公司英文站仍处于定位与口径确认期，当前首要诉求是快速产出一版可直观演示的英文官网原型。</p>
+          </div>
+          <div class="box">
+            <h3>T · 核心目标</h3>
+            <p>在零服务器投入前提下，交付一套开箱即用、打开极快、且未来可平滑升级上线的高性价比方案。</p>
+          </div>
+          <div class="box">
+            <h3>A · 行动决策</h3>
+            <p>第一版采用<strong>纯静态多页官网方案（方案 A）</strong>，跳过复杂后台与部署流程，聚焦 5 个核心页与 B2B 视觉基线。</p>
+          </div>
+          <div class="box">
+            <h3>R · 商业结果</h3>
+            <p>实现 <strong>0 服务器成本、双击即看、极速加载</strong>，大幅缩短首期周期，并保留后续对接 CRM 与多语种的扩展能力。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>四、品牌统一与待甲方裁决事项</h2>
+        <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 0.85rem;">注：原有中文资料中的内部系统截图与非公开资质仅作为开发背景参考，不会出现在英文官网中；以下需对外统一口径的事项提请甲方裁决：</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">事项类别</th>
+              <th style="width: 38%;">现有素材实际情况</th>
+              <th style="width: 38%;">Demo 现状与待裁决说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 品牌与 Logo 统一</strong></td>
+              <td>现官网顶栏为“金财云”，部分旧物料残留旧版双菱形标，缺少新版矢量源文件。</td>
+              <td>Demo 已统一采用新版圆形 <code>JC</code> 占位标与 <code>Jincai Digital</code> 暂定简称，待品牌部确认并提供矢量源文件。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 量化宣传口径</strong></td>
+              <td>彩页含“行业唯一”“效率提升 99%/200%”及内部营收预测等表述。</td>
+              <td>Demo 暂未直接引用上述量化与内部数据，<strong>待甲方裁决</strong>英文站对外统一宣传口径。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 客户与伙伴授权</strong></td>
+              <td>正泰安能、中石化香港、海尔及国际伙伴（EDICOM、汤森路透、四大等）均无公开授权记录。</td>
+              <td>Demo 暂以匿名行业场景呈现，<strong>待甲方裁决</strong>可公开署名及展示 Logo 的白名单。</td>
+            </tr>
+            <tr>
+              <td><strong>4. 跨文档数据口径</strong></td>
+              <td>覆盖国家数（18/50+/100+/200+）、团队人数（230/246）、软著数（47/101）等存在差异。</td>
+              <td>Demo 暂以 <code>[TBD]</code> 占位，<strong>待甲方裁决</strong>唯一对外统计口径。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>五、需老板拍板的 5 项核心决策（可直接勾选批复）</h2>
+
+        <div class="decision-card">
+          <h3>决策 1：唯一对外英文品牌简称与主体全称</h3>
+          <p>OpenPeppol 名录已登记 <code>Jincai Digital Technology (Beijing) Information Technology Co., Ltd.</code>，Logo 副标为 <code>FINANCIAL INTELLIGENCE TAX</code>。</p>
+          <ul>
+            <li>[ &nbsp; ] <strong>推荐：</strong>对外品牌简称定为 <strong>Jincai Digital</strong>，页脚版权使用上述 OpenPeppol 注册英文全称</li>
+            <li>[ &nbsp; ] <strong>其他：</strong>指定其他英文简称或海外子公司主体（请填写：＿＿＿＿＿＿＿＿＿＿＿＿）</li>
+          </ul>
+        </div>
+
+        <div class="decision-card">
+          <h3>决策 2：英文官网第一版的目标受众与产品边界</h3>
+          <ul>
+            <li>[ &nbsp; ] <strong>推荐：</strong>主攻“中资出海企业 + 跨国企业全球/在华合规”，保留企业级共享与 API，剔除国内餐饮/小微代记账工具</li>
+            <li>[ &nbsp; ] <strong>调整：</strong>需增补或删减特定产品线（请批示：＿＿＿＿＿＿＿＿＿＿＿＿）</li>
+          </ul>
+        </div>
+
+        <div class="decision-card">
+          <h3>决策 3：客户案例、合作伙伴授权与唯一数据口径</h3>
+          <ul>
+            <li>[ &nbsp; ] 请商务/市场部确认：EDICOM、FPT、汤森路透、EEZI 及中石化香港、正泰安能等<strong>哪些允许在英文官网公开署名与展示 Logo</strong></li>
+            <li>[ &nbsp; ] 请指定唯一对外口径：覆盖国家数（＿＿国）、团队人数（＿＿人）、分子公司城市清单、专利/软著数</li>
+          </ul>
+        </div>
+
+        <div class="decision-card">
+          <h3>决策 4：官方英文联系方式与新版矢量 Logo 提供人</h3>
+          <ul>
+            <li>[ &nbsp; ] 确定官方英文商务邮箱（如 <code>global@...</code>）、国际可直拨电话（核实 <code>+86-10-53396982</code> 是否支持英文接待）及北京总部标准英文地址</li>
+            <li>[ &nbsp; ] 由品牌设计部门提供最新版圆形 <code>JC</code> Logo 的 SVG/AI 矢量源文件（确认是否需纯英文版本）</li>
+          </ul>
+        </div>
+
+        <div class="decision-card">
+          <h3>决策 5：正式上线域名与部署区域</h3>
+          <ul>
+            <li>[ &nbsp; ] <strong>A.</strong> 挂载现有域名（如 <code>en.jcsk100.com</code>） &nbsp;&nbsp; [ &nbsp; ] <strong>B.</strong> 启用独立国际域名（＿＿＿＿＿＿）</li>
+            <li>[ &nbsp; ] 明确服务器部署地（中国大陆需保留 ICP 备案，新加坡等海外节点需按当地要求配套隐私与 Cookie 声明）</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>六、从 Demo 到正式上线的三步路线图</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">阶段</th>
+              <th style="width: 24%;">版本定位</th>
+              <th>交付内容与跨部门协同</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>当前已完成</strong></td>
+              <td><strong>V1 演示 Demo</strong></td>
+              <td>5 个核心英文页面可本地直接打开演示，架构、文案与风险占位透明清晰。</td>
+            </tr>
+            <tr>
+              <td><strong>下一步</strong></td>
+              <td><strong>V1.5 确权上线版</strong></td>
+              <td>替换官方矢量 Logo、填入真实英文邮箱/电话与唯一数据口径、上线已授权客户与伙伴墙、由法务审定隐私与免责条款。</td>
+            </tr>
+            <tr>
+              <td><strong>后续规划</strong></td>
+              <td><strong>V2.0 平台化多语版</strong></td>
+              <td>对接企业 CRM 表单后台、扩展多语种区域子站（繁中/东南亚/欧洲等）、上线英文版合规白皮书 PDF 下载。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </article>
+</body>
+</html>
