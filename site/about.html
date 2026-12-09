@@ -16,7 +16,7 @@
 
   <div class="demo-ribbon" role="note" aria-label="Demonstration version notice">
     <div class="container demo-ribbon-inner">
-      <span><strong>V1 English Demo Preview:</strong> Expired certificates and sensitive domestic credentials have been filtered out; conflicting metrics are marked <span class="tbd-badge">TBD</span>.</span>
+      <span><strong>V1 English Demo Preview:</strong> Layout aligned with <code>www.jcsk100.com/introduce</code>. Conflicting counts are marked <span class="tbd-badge">TBD</span>.</span>
       <a href="contact.html#tbd-summary">Review Pending Confirmations</a>
     </div>
   </div>
@@ -24,7 +24,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="site-logo" href="index.html" aria-label="Jincai Digital Home">
-        <img src="assets/images/favicon.svg" alt="" width="38" height="38">
+        <img src="assets/images/favicon.svg" alt="" width="36" height="36">
         <span class="site-logo-text">
           <span class="site-logo-name">Jincai Digital <span class="tbd-badge" data-status="tbd">Brand TBD</span></span>
           <span class="site-logo-sub">Financial Intelligence Tax</span>
@@ -32,17 +32,8 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary">
-        <button
-          class="menu-button"
-          type="button"
-          popovertarget="site-menu"
-          popovertargetaction="toggle"
-          aria-controls="site-menu"
-          aria-expanded="false"
-        >
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           <span>Menu</span>
         </button>
 
@@ -60,140 +51,107 @@
     </div>
   </header>
 
+  <aside class="floating-dock" aria-label="Quick contact shortcuts">
+    <a class="dock-item" href="contact.html#consultation" aria-label="Hotline information">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span class="dock-tooltip">China Hotline: 400-678-3980 · Intl: TBD</span>
+    </a>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <a class="dock-item" href="contact.html#consultation" aria-label="Open inquiry form">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      <span class="dock-tooltip">Inquiry Form</span>
+    </a>
+  </aside>
+
   <main id="main-content" tabindex="-1">
-    <section class="page-hero">
+    <!-- Full-Bleed Bright-Blue #0091FF Hero (mirroring /introduce .company_info) -->
+    <section class="about-hero-blue" aria-labelledby="about-hero-title">
       <div class="container">
-        <span class="eyebrow">About the Company</span>
-        <h1>Making Tax &amp; Financial Compliance Smarter Through Technology</h1>
-        <p>
-          Founded in May 2021 in Beijing, Jincai Digital Technology (Beijing) Information Technology Co., Ltd. integrates tax consulting expertise, software engineering, and AI-powered compliance operations.
-        </p>
-      </div>
-    </section>
-
-    <!-- Corporate Profile -->
-    <section class="section" aria-labelledby="profile-heading">
-      <div class="container">
-        <div class="grid-2">
-          <div style="display: grid; gap: 1rem; align-content: start;">
-            <span class="eyebrow">Corporate Background</span>
-            <h2 id="profile-heading">Combining Deep Tax Authority Heritage with Modern Cloud &amp; AI Engineering</h2>
-            <p class="prose-limit">
-              Our core team brings together professionals with backgrounds across tax administration systems, major Chinese fiscal and ERP software providers, and leading internet technology companies—delivering end-to-end tax digitization from advisory blueprints to enterprise rollout.
-            </p>
-            <p class="prose-limit">
-              Across domestic and international operations, we develop modular platforms spanning Global E-Invoicing, Indirect &amp; Direct Tax Compliance, Enterprise Tax Shared Services, Tax-Enterprise API Gateways, and Financial Data Intelligence.
-            </p>
-            <div class="tag-row">
-              <span class="tag tag-blue">Founded: May 2021</span>
-              <span class="tag">HQ: Beijing, China</span>
-              <span class="tag">OpenPeppol Member</span>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>Key Corporate Facts &amp; Open Verifications</h3>
-            <ul class="check-list">
-              <li><strong>Legal Registered Name (OpenPeppol Record):</strong> Jincai Digital Technology (Beijing) Information Technology Co., Ltd. <span class="tbd-badge" data-status="tbd">Short Brand TBD</span></li>
-              <li><strong>Team Scale:</strong> <span class="tbd-badge" data-status="tbd">Count TBD (230 vs 246 across 2026 decks)</span> across consulting, R&amp;D, and managed operations.</li>
-              <li><strong>Subsidiary Network:</strong> Beijing HQ plus regional subsidiaries across China <span class="tbd-badge" data-status="tbd">City List TBD (5–7 cities across docs)</span>.</li>
-              <li><strong>International Expansion:</strong> Planned Singapore data &amp; marketing hub noted in 2026 strategy deck <span class="tbd-badge" data-status="tbd">Status TBD — Not Shown as Active</span>.</li>
-              <li><strong>Intellectual Property:</strong> Patents &amp; software copyrights <span class="tbd-badge" data-status="tbd">Exact Count TBD (47 vs 101 across docs)</span>.</li>
-            </ul>
-          </div>
+        <span class="eyebrow">About Us</span>
+        <h1 id="about-hero-title">Jincai Digital Technology (Beijing)</h1>
+        <p class="about-slogan">Making Tax &amp; Financial Services Smarter</p>
+        <div class="about-hero-copy">
+          <p>
+            Founded in May 2021 in Beijing, Jincai Digital Technology (Beijing) Information Technology Co., Ltd. integrates business consulting, software engineering, and managed operations to modernize enterprise tax workflows using AI, cloud computing, big data, and edge technologies.
+          </p>
+          <p>
+            Our core team brings experience across tax administration systems, major enterprise fiscal software providers, and leading internet companies—powering Global E-Invoicing (OpenPeppol AP/SMP), Indirect &amp; Direct Tax Compliance, Enterprise Tax Shared Services, China Tax-Enterprise APIs, and Financial Data Intelligence.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Security & International Certifications -->
-    <section class="section section-subtle" aria-labelledby="certs-heading">
+    <!-- White Corporate Facts & Verifications -->
+    <section class="section" aria-labelledby="facts-heading">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Trust, Security &amp; Governance</span>
-          <h2 id="certs-heading">Verified International Standards &amp; Network Accreditations</h2>
-          <p>
-            Compiled from verified certificate records in our corporate brochures and official website. Only active, internationally relevant compliance credentials are displayed below.
-          </p>
+        <div class="grid-2">
+          <article class="card">
+            <h2 id="facts-heading" style="font-size: 1.35rem;">Key Corporate Facts &amp; Open Verifications</h2>
+            <ul class="check-list">
+              <li><strong>OpenPeppol Registered Entity:</strong> Jincai Digital Technology (Beijing) Information Technology Co., Ltd. <span class="tbd-badge" data-status="tbd">Short Brand TBD</span></li>
+              <li><strong>Team Scale:</strong> <span class="tbd-badge" data-status="tbd">Count TBD (230 vs 246 across 2026 decks)</span> across consulting, R&amp;D, and operations.</li>
+              <li><strong>Subsidiary Network:</strong> Beijing HQ plus regional subsidiaries across China <span class="tbd-badge" data-status="tbd">City List TBD (5–7 cities)</span>.</li>
+              <li><strong>International Expansion:</strong> Planned Singapore hub noted in 2026 strategy deck <span class="tbd-badge" data-status="tbd">Status TBD</span>.</li>
+              <li><strong>Intellectual Property:</strong> Patents &amp; software copyrights <span class="tbd-badge" data-status="tbd">Count TBD (47 vs 101)</span>.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h2 style="font-size: 1.35rem;">Collaborative Ecosystem</h2>
+            <p style="font-size: 0.92rem; color: var(--text-secondary);">
+              Works alongside OpenPeppol networks, global e-invoicing vendors, accounting &amp; tax advisory practices, and enterprise ERP platforms. Third-party partner logos are omitted until formal co-marketing permission is confirmed <span class="tbd-badge" data-status="tbd">Partner Logos TBD</span>.
+            </p>
+            <div class="tag-row">
+              <span class="tag tag-blue">Founded May 2021</span>
+              <span class="tag">Beijing HQ</span>
+              <span class="tag">OpenPeppol AP &amp; SMP</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soft Ice-Blue (#F0F8FF) Certifications Band (mirroring 公司资质) -->
+    <section id="certs-heading" class="section section-ice" aria-labelledby="certs-title">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <h2 id="certs-title">Company Qualifications &amp; International Certifications</h2>
+          <p>Compiled from active corporate certificate records. Expired or non-applicable domestic items are excluded.</p>
         </div>
 
         <div class="grid-3">
           <article class="card">
             <span class="tag tag-blue">Global E-Invoicing Network</span>
-            <h3>OpenPeppol Certified AP &amp; SMP Provider</h3>
-            <p>
-              Officially listed in the OpenPeppol Member Directory (China) as both an Access Point (AP) Provider and Service Metadata Publisher (SMP) Provider, enabling standardized cross-border e-invoice exchange.
-            </p>
+            <h3>OpenPeppol AP &amp; SMP</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Officially listed in the OpenPeppol Member Directory (China) as both Access Point and Service Metadata Publisher Provider.</p>
           </article>
-
           <article class="card">
-            <span class="tag tag-blue">Engineering &amp; Data Security</span>
-            <h3>CMMI Level 5 &amp; MLPS Level 3</h3>
-            <p>
-              Assessed at Capability Maturity Model Integration (CMMI) Level 5 for software engineering delivery alongside China Multi-Level Protection Scheme (MLPS) Level 3 information security compliance.
-            </p>
+            <span class="tag tag-blue">Engineering &amp; Security</span>
+            <h3>CMMI-5 &amp; MLPS Level 3</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">CMMI Maturity Level 5 software engineering capability paired with China Multi-Level Protection Scheme Level 3 security.</p>
           </article>
-
           <article class="card">
             <span class="tag tag-blue">Telecom &amp; Innovation</span>
-            <h3>Licensed Information Service Provider</h3>
-            <p>
-              Holds China Value-Added Telecom Operating License (京B2-20222422, valid through May 2027), National High-Tech Enterprise status, and Beijing Specialized &amp; Sophisticated SME recognition.
-            </p>
+            <h3>Licensed Service Provider</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Holds China Value-Added Telecom License (京B2-20222422, valid to May 2027) and National High-Tech Enterprise status.</p>
           </article>
         </div>
 
         <div class="card" style="margin-block-start: 1.5rem;">
-          <h3>11 International ISO Management System Certifications</h3>
-          <p style="font-size: 0.9rem; color: var(--text-secondary);">
-            Documented across 2026 official solution and compliance brochures <span class="tbd-badge" data-status="tbd">Certificate Validity Audit TBD</span>:
-          </p>
+          <h3>11 International ISO Management System Certifications <span class="tbd-badge" data-status="tbd">Audit TBD</span></h3>
           <div class="tag-row">
-            <span class="tag tag-blue">ISO/IEC 27001 · Information Security</span>
-            <span class="tag tag-blue">ISO/IEC 27701 · Privacy Information</span>
+            <span class="tag tag-blue">ISO/IEC 27001 · InfoSec</span>
+            <span class="tag tag-blue">ISO/IEC 27701 · Privacy</span>
             <span class="tag tag-blue">ISO/IEC 27017 · Cloud Security</span>
-            <span class="tag tag-blue">ISO/IEC 27018 · Cloud PII Protection</span>
-            <span class="tag tag-blue">ISO/IEC 42001 · AI Management System</span>
-            <span class="tag">ISO 22301 · Business Continuity</span>
-            <span class="tag">ISO 37301 · Compliance Management</span>
-            <span class="tag">ISO/IEC 20000 · IT Service Management</span>
-            <span class="tag">ISO 9001 · Quality Management</span>
-            <span class="tag">ISO 14001 · Environmental Management</span>
-            <span class="tag">ISO 45001 · Occupational Health &amp; Safety</span>
+            <span class="tag tag-blue">ISO/IEC 27018 · Cloud PII</span>
+            <span class="tag tag-blue">ISO/IEC 42001 · AI Governance</span>
+            <span class="tag">ISO 22301 · Continuity</span>
+            <span class="tag">ISO 37301 · Compliance</span>
+            <span class="tag">ISO/IEC 20000 · IT Service</span>
+            <span class="tag">ISO 9001 · Quality</span>
+            <span class="tag">ISO 14001 · Environment</span>
+            <span class="tag">ISO 45001 · OH&amp;S</span>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Ecosystem & Partner Governance Notice -->
-    <section class="section" aria-labelledby="ecosystem-heading">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Global Ecosystem</span>
-          <h2 id="ecosystem-heading">Collaborative Delivery Across Tax, Advisory &amp; Technology Networks</h2>
-          <p>
-            To ensure strict trademark compliance in V1 Demo, third-party partner and advisory firm logos are omitted until formal co-marketing permission is confirmed.
-          </p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card">
-            <h3>Global E-Invoicing &amp; Tax Networks</h3>
-            <p style="font-size: 0.9rem; color: var(--text-secondary);">
-              OpenPeppol interoperability combined with strategic cross-border e-invoicing and compliance vendor collaboration <span class="tbd-badge" data-status="tbd">Partner Logo Rights TBD</span>.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Advisory &amp; Legal Collaboration</h3>
-            <p style="font-size: 0.9rem; color: var(--text-secondary);">
-              Works alongside international accounting firms, tax advisory practices, and legal counsel to align technical implementation with local statutory interpretation.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Enterprise Software &amp; Cloud</h3>
-            <p style="font-size: 0.9rem; color: var(--text-secondary);">
-              Pre-built integration patterns for global and Chinese ERP, financial shared service, payment, and enterprise cloud infrastructure ecosystems.
-            </p>
-          </article>
         </div>
       </div>
     </section>
@@ -210,53 +168,50 @@
               <span class="site-logo-sub" style="color: #94a3b8;">Financial Intelligence Tax</span>
             </span>
           </div>
-          <p class="prose-limit" style="font-size: 0.875rem;">
-            Enterprise financial &amp; tax digitization platform combining consulting, software engineering, and automated global compliance.
-          </p>
-          <p style="font-size: 0.75rem; color: #94a3b8;">
-            Legal Entity: Jincai Digital Technology (Beijing) Information Technology Co., Ltd. <span class="tbd-badge" data-status="tbd">Verify Entity Scope</span>
-          </p>
+          <p style="font-size: 0.85rem; color: rgba(255,255,255,0.78);">Enterprise financial &amp; tax digitization platform combining consulting, software engineering, and automated global compliance.</p>
         </div>
-
         <div>
-          <h3 class="footer-heading">Platform</h3>
+          <h3 class="footer-heading">Products</h3>
           <ul class="footer-links">
-            <li><a href="products.html#global-einvoicing">Global E-Invoicing &amp; Peppol</a></li>
-            <li><a href="products.html#indirect-tax">Global Indirect Tax (VAT/GST)</a></li>
+            <li><a href="products.html#global-einvoicing">Global E-Invoicing</a></li>
+            <li><a href="products.html#indirect-tax">Global Indirect Tax</a></li>
             <li><a href="products.html#direct-tax">Direct Tax &amp; BEPS 2.0</a></li>
-            <li><a href="products.html#ai-knowledge">Global AI Knowledge Base</a></li>
-            <li><a href="products.html#enterprise-china">Enterprise China Tax &amp; APIs</a></li>
+            <li><a href="products.html#enterprise-china">Enterprise Smart Tax</a></li>
+            <li><a href="products.html#api-data">Core Data APIs</a></li>
           </ul>
         </div>
-
         <div>
-          <h3 class="footer-heading">Solutions &amp; Company</h3>
+          <h3 class="footer-heading">Solutions</h3>
           <ul class="footer-links">
-            <li><a href="solutions.html">Multinational Governance (1+2+N)</a></li>
-            <li><a href="solutions.html#roadmap">5-Step Overseas Roadmap</a></li>
-            <li><a href="solutions.html#use-cases">Industry Scenarios (Anonymized)</a></li>
-            <li><a href="about.html">About &amp; Certifications</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="solutions.html#framework-heading">Multinational Tax Hub</a></li>
+            <li><a href="solutions.html#roadmap">Overseas Roadmap</a></li>
+            <li><a href="solutions.html#use-cases">E-Commerce &amp; Banking</a></li>
+            <li><a href="solutions.html#use-cases">Anonymized Cases</a></li>
           </ul>
         </div>
-
+        <div>
+          <h3 class="footer-heading">Company</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html#certs-heading">Certifications</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="contact.html#tbd-summary">Pending Items</a></li>
+          </ul>
+        </div>
         <div>
           <h3 class="footer-heading">Contact Channels</h3>
           <ul class="footer-meta-list">
-            <li>Email: <span class="tbd-badge" data-status="tbd">Official English Email TBD</span></li>
-            <li>Intl. Line: <span class="tbd-badge" data-status="tbd">+86-10-53396982 / TBD</span></li>
-            <li>China Domestic Hotline: 400-678-3980</li>
-            <li>HQ: Building A, Beijing Direction, Fengtai District, Beijing 100075 <span class="tbd-badge" data-status="tbd">Unit 1202/1203 TBD</span></li>
+            <li>Email: <span class="tbd-badge" data-status="tbd">EN Email TBD</span></li>
+            <li>Intl: <span class="tbd-badge" data-status="tbd">+86-10-53396982 / TBD</span></li>
+            <li>China Hotline: 400-678-3980</li>
+            <li>Beijing Direction Bldg A <span class="tbd-badge" data-status="tbd">Unit TBD</span></li>
           </ul>
         </div>
       </div>
-
       <div class="footer-bottom">
-        <div class="footer-disclaimer">
-          <strong>Demo &amp; Compliance Disclaimer:</strong> This V1 English website is a demonstration prototype compiled from existing Chinese official materials and <code>www.jcsk100.com</code>. Unverified commercial details are marked <em>Placeholder / TBD</em>. Information presented here is for general product overview only and does not constitute formal tax, accounting, or legal advice.
-        </div>
+        <div class="footer-disclaimer"><strong>Demo &amp; Compliance Disclaimer:</strong> This V1 English website is a demonstration prototype compiled from existing Chinese official materials and <code>www.jcsk100.com</code>. Unverified details are marked <em>Placeholder / TBD</em> and do not constitute formal tax, accounting, or legal advice.</div>
         <div class="footer-bottom-row">
-          <span>Copyright &copy; 2026 Jincai Digital Technology (Beijing) Information Technology Co., Ltd. <span class="tbd-badge" data-status="tbd">Copyright Holder TBD</span></span>
+          <span>Copyright &copy; 2026 Jincai Digital Technology (Beijing) Information Technology Co., Ltd. <span class="tbd-badge" data-status="tbd">Entity TBD</span></span>
           <span>China Origin Reference: 京ICP备2021024133号-1 ｜ 京公网安备11010602104688号</span>
         </div>
       </div>
