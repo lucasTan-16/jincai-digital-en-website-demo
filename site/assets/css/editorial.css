@@ -23,9 +23,11 @@
   --ed-font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ed-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Architectural Palette (EDICOM Charcoal/Stone + Cerulean + Sovos Soft-Mint Rows) */
+  /* Architectural Palette (Obsidian Charcoal + Warm Stone + Cerulean + Sage-Mint) */
   --ed-charcoal: #1c2124;
   --ed-charcoal-soft: #242b30;
+  --ed-obsidian: #141618;
+  --ed-silver-muted: #9fa6ad;
   --ed-ink: #181d21;
   --ed-body: #52595e;
   --ed-muted: #767e84;
@@ -34,13 +36,18 @@
   --ed-line: #e4e7e8;
   --ed-line-dark: rgba(255, 255, 255, 0.14);
 
-  /* Crisp Cerulean-Teal (EDICOM accent) & Editorial Mint (Sovos row highlight) */
+  /* Crisp Cerulean-Teal (Global Accent) & Obsidian/Sage-Green Suite Harmony (Palette A) */
   --ed-accent: #14a3c7;
   --ed-accent-hover: #0f8aab;
   --ed-accent-light: #6fd3ec;
-  --ed-mint: #edf7f1;
-  --ed-mint-hover: #ddf0e5;
-  --ed-mint-ink: #133124;
+  --ed-sage-label: #1a684e;
+  --ed-mint: #f1f5f3;
+  --ed-mint-hover: #e1ede7;
+  --ed-mint-ink: #112a20;
+  --ed-mint-sub: #496357;
+
+  /* Editorial Cinema Easing */
+  --ed-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --ed-max-w: 1240px;
 }
@@ -226,8 +233,11 @@ body.ed-page {
   border-bottom-color: var(--ed-accent);
 }
 
-/* Strictly Sharp Architectural Buttons (Sovos 0px / EDICOM crispness — ZERO pills) */
+/* Strictly Sharp Architectural Buttons with Shutter Bottom-Up Fill Sweep */
 .ed-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -241,8 +251,22 @@ body.ed-page {
   text-decoration: none;
   cursor: pointer;
   border: 1.5px solid transparent;
-  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  transition: color 0.28s var(--ed-ease), border-color 0.28s var(--ed-ease);
   white-space: nowrap;
+}
+
+.ed-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s var(--ed-ease);
+}
+
+.ed-btn:hover::before {
+  transform: scaleY(1);
 }
 
 .ed-btn-primary {
@@ -250,8 +274,8 @@ body.ed-page {
   color: #ffffff;
 }
 
-.ed-btn-primary:hover {
-  background: var(--ed-accent-hover);
+.ed-btn-primary::before {
+  background: var(--ed-obsidian);
 }
 
 .ed-btn-outline-light {
@@ -260,9 +284,12 @@ body.ed-page {
   border-color: rgba(255, 255, 255, 0.55);
 }
 
-.ed-btn-outline-light:hover {
+.ed-btn-outline-light::before {
   background: #ffffff;
-  color: var(--ed-charcoal);
+}
+
+.ed-btn-outline-light:hover {
+  color: var(--ed-obsidian);
   border-color: #ffffff;
 }
 
@@ -272,8 +299,11 @@ body.ed-page {
   border-color: var(--ed-ink);
 }
 
-.ed-btn-outline-dark:hover {
+.ed-btn-outline-dark::before {
   background: var(--ed-ink);
+}
+
+.ed-btn-outline-dark:hover {
   color: #ffffff;
 }
 
@@ -383,7 +413,8 @@ body.ed-page {
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.ed-subnav-list a:hover {
+.ed-subnav-list a:hover,
+.ed-subnav-list a.is-current {
   color: var(--ed-ink);
   border-bottom-color: var(--ed-accent);
 }
@@ -439,14 +470,49 @@ body.ed-page {
 .ed-swiss-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3.25rem 2.75rem;
+  gap: 2.25rem 2rem;
 }
 
 .ed-swiss-item {
-  padding-top: 1.6rem;
-  border-top: 1px solid var(--ed-line);
+  position: relative;
+  padding: 1.65rem 1.35rem 1.65rem;
+  margin-inline: -1.35rem;
   display: flex;
   flex-direction: column;
+  isolation: isolate;
+  transition: transform 0.35s var(--ed-ease);
+}
+
+/* Base 1px structural hairline + animated left-to-right hover highlight line */
+.ed-swiss-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.35rem;
+  right: 1.35rem;
+  height: 1px;
+  background: var(--ed-line);
+  transform-origin: left;
+  transition: transform 0.7s var(--ed-ease);
+}
+
+/* Hover warm-stone background veil + accent top highlight bar */
+.ed-swiss-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #f6f8f8 0%, rgba(246, 248, 248, 0.45) 100%);
+  border-top: 2px solid var(--ed-accent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 0.28s var(--ed-ease), transform 0.38s var(--ed-ease);
+}
+
+.ed-swiss-item:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .ed-swiss-num {
@@ -492,11 +558,12 @@ body.ed-page {
 }
 
 /* --------------------------------------------------------------------------
-   Section 3: Sovos-Inspired Inset Charcoal Suite + Pastel-Mint Link Rows
+   Section 3: Palette A — Obsidian Charcoal Suite + Harmonized Sage-Mint Rows
+   Zero hover layout reflow (constant padding + GPU sweep + stacked 2-line rows)
    -------------------------------------------------------------------------- */
 .ed-suite-frame {
   position: relative;
-  background: var(--ed-charcoal);
+  background: var(--ed-obsidian);
   border-radius: 20px;
   padding: clamp(2.5rem, 5vw, 4.5rem);
   color: #ffffff;
@@ -511,6 +578,8 @@ body.ed-page {
   height: 520px;
   pointer-events: none;
   opacity: 0.16;
+  will-change: transform;
+  transition: transform 0.25s linear;
 }
 
 .ed-suite-top {
@@ -537,7 +606,7 @@ body.ed-page {
 
 .ed-suite-top p {
   margin: 0.65rem 0 0;
-  color: var(--ed-accent-light);
+  color: var(--ed-silver-muted);
   font-size: 1rem;
   font-weight: 400;
 }
@@ -566,7 +635,7 @@ body.ed-page {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ed-accent);
+  color: var(--ed-sage-label);
   margin-bottom: 0.65rem;
   display: block;
 }
@@ -587,38 +656,73 @@ body.ed-page {
   color: var(--ed-body);
 }
 
-/* Signature Sovos Stacked Pastel-Mint Interactive Rows */
+/* Stacked Sage-Mint Interactive Rows — Left-to-Right Sweep & Zero Reflow */
 .ed-mint-list {
   display: grid;
   gap: 0.65rem;
 }
 
 .ed-mint-row {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.05rem 1.35rem;
+  padding: 0.95rem 1.35rem;
   background: var(--ed-mint);
   color: var(--ed-mint-ink);
   text-decoration: none;
   font-family: var(--ed-font-display);
   font-size: 0.96rem;
   font-weight: 600;
-  transition: background-color 0.16s ease, padding-right 0.16s ease;
 }
 
-.ed-mint-row:hover {
+.ed-mint-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--ed-mint-hover);
-  padding-right: 1.1rem;
+  border-left: 3px solid var(--ed-sage-label);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ed-ease);
+}
+
+.ed-mint-row:hover::before {
+  transform: scaleX(1);
+}
+
+.ed-mint-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.ed-mint-title {
+  line-height: 1.3;
 }
 
 .ed-mint-meta {
   font-family: var(--ed-font-body);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 400;
-  color: #3d5a4c;
-  margin-left: 0.5rem;
+  color: var(--ed-mint-sub);
+  line-height: 1.35;
+}
+
+.ed-mint-arrow {
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  color: var(--ed-sage-label);
+  transition: transform 0.28s var(--ed-ease);
+}
+
+.ed-mint-row:hover .ed-mint-arrow {
+  transform: translateX(5px);
 }
 
 /* --------------------------------------------------------------------------
@@ -639,39 +743,89 @@ body.ed-page {
 }
 
 .ed-reg-tab {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
   text-align: left;
-  padding: 1.25rem 1.1rem;
+  padding: 1.25rem 1.25rem;
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--ed-line);
-  border-left: 3px solid transparent;
   font-family: var(--ed-font-display);
   font-size: 1.04rem;
   font-weight: 500;
   color: var(--ed-body);
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-left-color 0.15s ease;
+  transition: color 0.22s var(--ed-ease);
+}
+
+/* Vertical center-out axis bar */
+.ed-reg-tab::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--ed-accent);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.28s var(--ed-ease);
+}
+
+/* Subtle white veil sweep on hover / active */
+.ed-reg-tab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.72);
+  opacity: 0;
+  transition: opacity 0.24s var(--ed-ease);
 }
 
 .ed-reg-tab:hover {
   color: var(--ed-ink);
-  background: rgba(255, 255, 255, 0.55);
+}
+
+.ed-reg-tab:hover::before,
+.ed-reg-tab[aria-selected="true"]::before {
+  transform: scaleY(1);
+}
+
+.ed-reg-tab:hover::after {
+  opacity: 1;
 }
 
 .ed-reg-tab[aria-selected="true"] {
-  background: var(--ed-white);
   color: var(--ed-ink);
   font-weight: 600;
-  border-left-color: var(--ed-accent);
+}
+
+.ed-reg-tab[aria-selected="true"]::after {
+  background: var(--ed-white);
+  opacity: 1;
+}
+
+@keyframes edPanelFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .ed-reg-sheet {
   background: var(--ed-white);
   padding: clamp(2rem, 3.5vw, 3rem);
+  animation: edPanelFade 0.28s var(--ed-ease);
 }
 
 .ed-reg-sheet h3 {
@@ -1000,6 +1154,16 @@ body.ed-page {
     grid-template-columns: 1fr;
   }
 
+  .ed-swiss-item {
+    margin-inline: 0;
+    padding-inline: 0.75rem;
+  }
+
+  .ed-swiss-item::before {
+    left: 0.75rem;
+    right: 0.75rem;
+  }
+
   .ed-subnav-list {
     justify-content: flex-start;
     gap: 0 1.25rem;
@@ -1011,11 +1175,73 @@ body.ed-page {
     white-space: nowrap;
   }
 
-  .ed-mint-meta {
-    display: none;
-  }
-
   .ed-spec-table th {
     width: 40%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4 Scroll-Driven Editorial Theme Reveals (Progressive via html.js-motion)
+   -------------------------------------------------------------------------- */
+html.js-motion [data-reveal] {
+  opacity: 0;
+  transition: opacity 0.68s var(--ed-ease), transform 0.72s var(--ed-ease), clip-path 0.85s var(--ed-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Theme 1: Swiss Grid Hairline Draw + Staggered Rise */
+html.js-motion [data-reveal="rise"] {
+  transform: translateY(18px);
+}
+html.js-motion .ed-swiss-item[data-reveal="rise"]::before {
+  transform: scaleX(0);
+}
+html.js-motion .ed-swiss-item[data-reveal="rise"].is-visible::before {
+  transform: scaleX(1);
+}
+
+/* Theme 2: Obsidian Suite Architectural Curtain Scale-In */
+html.js-motion [data-reveal="frame"] {
+  transform: scale(0.982) translateY(16px);
+}
+
+/* Theme 3: Interoperability Split Left / Right Slide */
+html.js-motion [data-reveal="slide-left"] {
+  transform: translateX(-18px);
+}
+html.js-motion [data-reveal="slide-right"] {
+  transform: translateX(18px);
+}
+
+/* Theme 4: Editorial Documentary Photo Mask Reveal + Metric Bar Growth */
+html.js-motion [data-reveal="mask"] {
+  opacity: 1;
+  clip-path: inset(12% 0 0 0);
+  transform: scale(1.03);
+}
+html.js-motion .ed-metric-col[data-reveal="rise"] .ed-metric-rule {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.65s var(--ed-ease) 0.18s;
+}
+html.js-motion .ed-metric-col[data-reveal="rise"].is-visible .ed-metric-rule {
+  transform: scaleX(1);
+}
+
+/* Visible State for All Themes */
+html.js-motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-motion [data-reveal],
+  html.js-motion [data-reveal]::before,
+  html.js-motion .ed-metric-rule {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
   }
 }
