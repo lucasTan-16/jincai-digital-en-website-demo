@@ -23,7 +23,7 @@
   --ed-font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ed-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Architectural Palette (Obsidian Charcoal + Warm Stone + Cerulean + Sage-Mint) */
+  /* Unified 4-Color Architectural Palette (Charcoal + Stone + White + Cerulean) */
   --ed-charcoal: #1c2124;
   --ed-charcoal-soft: #242b30;
   --ed-obsidian: #141618;
@@ -36,15 +36,12 @@
   --ed-line: #e4e7e8;
   --ed-line-dark: rgba(255, 255, 255, 0.14);
 
-  /* Crisp Cerulean-Teal (Global Accent) & Obsidian/Sage-Green Suite Harmony (Palette A) */
+  /* Single Brand Accent (Cerulean-Teal) + Harmonized Neutral/Mist Surfaces */
   --ed-accent: #14a3c7;
   --ed-accent-hover: #0f8aab;
   --ed-accent-light: #6fd3ec;
-  --ed-sage-label: #1a684e;
-  --ed-mint: #f1f5f3;
-  --ed-mint-hover: #e1ede7;
-  --ed-mint-ink: #112a20;
-  --ed-mint-sub: #496357;
+  --ed-row-bg: #f6f7f8;
+  --ed-row-hover: #ebf4f7;
 
   /* Editorial Cinema Easing */
   --ed-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -558,26 +555,25 @@ body.ed-page {
 }
 
 /* --------------------------------------------------------------------------
-   Section 3: Palette A — Obsidian Charcoal Suite + Harmonized Sage-Mint Rows
-   Zero hover layout reflow (constant padding + GPU sweep + stacked 2-line rows)
+   Section 3: Contextual Stone Architectural Suites (Option 1 — Full Cohesion)
+   Zero heavy black box | 4px sharp geometry | Unified Cerulean-Mist hover sweep
    -------------------------------------------------------------------------- */
 .ed-suite-frame {
   position: relative;
-  background: var(--ed-obsidian);
-  border-radius: 20px;
-  padding: clamp(2.5rem, 5vw, 4.5rem);
-  color: #ffffff;
-  overflow: hidden;
+  background: transparent;
+  padding: 0;
+  color: var(--ed-ink);
+  overflow: visible;
 }
 
 .ed-suite-arcs {
   position: absolute;
-  top: -120px;
-  right: -120px;
-  width: 520px;
-  height: 520px;
+  top: -80px;
+  right: -60px;
+  width: 440px;
+  height: 440px;
   pointer-events: none;
-  opacity: 0.16;
+  opacity: 0.45;
   will-change: transform;
   transition: transform 0.25s linear;
 }
@@ -599,16 +595,16 @@ body.ed-page {
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.025em;
-  color: #ffffff;
+  color: var(--ed-ink);
   margin: 0.5rem 0 0;
-  max-width: 20ch;
+  max-width: 22ch;
 }
 
 .ed-suite-top p {
   margin: 0.65rem 0 0;
-  color: var(--ed-silver-muted);
-  font-size: 1rem;
-  font-weight: 400;
+  color: var(--ed-body);
+  font-size: 1.02rem;
+  font-weight: 300;
 }
 
 .ed-suite-stack {
@@ -621,7 +617,8 @@ body.ed-page {
 .ed-suite-panel {
   background: var(--ed-white);
   color: var(--ed-ink);
-  border-radius: 16px;
+  border-radius: 4px;
+  border-top: 2px solid var(--ed-line);
   padding: clamp(1.75rem, 3.2vw, 2.75rem);
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -635,7 +632,7 @@ body.ed-page {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ed-sage-label);
+  color: var(--ed-accent);
   margin-bottom: 0.65rem;
   display: block;
 }
@@ -656,10 +653,10 @@ body.ed-page {
   color: var(--ed-body);
 }
 
-/* Stacked Sage-Mint Interactive Rows — Left-to-Right Sweep & Zero Reflow */
+/* Harmonized Neutral-to-Cerulean-Mist Interactive Rows — Zero Reflow */
 .ed-mint-list {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.6rem;
 }
 
 .ed-mint-row {
@@ -671,8 +668,8 @@ body.ed-page {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.95rem 1.35rem;
-  background: var(--ed-mint);
-  color: var(--ed-mint-ink);
+  background: var(--ed-row-bg);
+  color: var(--ed-ink);
   text-decoration: none;
   font-family: var(--ed-font-display);
   font-size: 0.96rem;
@@ -684,8 +681,8 @@ body.ed-page {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--ed-mint-hover);
-  border-left: 3px solid var(--ed-sage-label);
+  background: var(--ed-row-hover);
+  border-left: 2.5px solid var(--ed-accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s var(--ed-ease);
@@ -710,14 +707,14 @@ body.ed-page {
   font-family: var(--ed-font-body);
   font-size: 0.78rem;
   font-weight: 400;
-  color: var(--ed-mint-sub);
+  color: var(--ed-muted);
   line-height: 1.35;
 }
 
 .ed-mint-arrow {
   flex-shrink: 0;
   font-size: 1.05rem;
-  color: var(--ed-sage-label);
+  color: var(--ed-accent);
   transition: transform 0.28s var(--ed-ease);
 }
 
@@ -777,13 +774,13 @@ body.ed-page {
   transition: transform 0.28s var(--ed-ease);
 }
 
-/* Subtle white veil sweep on hover / active */
+/* Subtle stone veil sweep on hover / active (contrasts cleanly on pure white section) */
 .ed-reg-tab::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(244, 245, 244, 0.72);
   opacity: 0;
   transition: opacity 0.24s var(--ed-ease);
 }
@@ -807,7 +804,7 @@ body.ed-page {
 }
 
 .ed-reg-tab[aria-selected="true"]::after {
-  background: var(--ed-white);
+  background: var(--ed-stone);
   opacity: 1;
 }
 
@@ -823,7 +820,8 @@ body.ed-page {
 }
 
 .ed-reg-sheet {
-  background: var(--ed-white);
+  background: var(--ed-stone);
+  border-radius: 4px;
   padding: clamp(2rem, 3.5vw, 3rem);
   animation: edPanelFade 0.28s var(--ed-ease);
 }

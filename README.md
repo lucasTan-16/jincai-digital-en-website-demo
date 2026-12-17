@@ -1,6 +1,6 @@
 # Jincai Digital — English Official Website (`feat/edicom-sovos-editorial`)
 
-> **分支定位**：面向国际 B2B 财税科技（TaxTech / Global E-Invoicing）客户的英文官网首页重构分支（`v2.1`）。  
+> **分支定位**：面向国际 B2B 财税科技（TaxTech / Global E-Invoicing）客户的英文官网首页重构分支（`v2.2`）。  
 > **交付边界**：100% 纯前端静态架构（HTML5 + CSS3 + 原生 Vanilla JS，零外部 CDN 运行时依赖，不涉及后端接口接入），支持本地双击 `file://` 打开及腾讯云 EdgeOne Pages 免费托管直连。
 
 ---
@@ -27,11 +27,11 @@
 
 ## 二、 改进了什么？核心改造思路与实拍展示
 
-| 迭代维度 | 前期版本痛点 | 本分支（`v2.1`）改造思路与工程落地 |
+| 迭代维度 | 前期版本痛点 | 本分支（`v2.2`）改造思路与工程落地 |
 | :--- | :--- | :--- |
 | **去 AI 模板化** | 脉冲胶囊徽章 + 渐变标题字 + 999px 胶囊按钮 + 黑底拟真终端框 | 全面清除 AI 模板套路：采用 **EDICOM 式全幅建筑摄影首屏** + **Sovos 式 `0px` 锐利直角 CTA** + 纯白紧缩字距 `Outfit` 标题。 |
 | **无边框瑞士网格** | 卡片外框叠加内嵌 Tag 边框，视觉零碎 | `Platform` 区彻底取消封闭卡片框，改用 **3×2 瑞士编辑部网格**（仅靠 `1px` 顶部结构细线与大留白建立秩序）。 |
-| **配色方案 A 统一** | `Compliance Suites` 混用偏蓝炭底 + 亮青标签 + 薄荷绿行，色温割裂 | 统一收敛为 **曜石炭 `#141618` + 暖银灰 `#9FA6AD` + 深石板绿 `#1A684E` + 极淡鼠尾草灰绿行 `#F1F5F3`**，彻底去除杂蓝。 |
+| **整页上下文四色闭合** | 中段 `Compliance Suites` 曾出现突兀纯黑大圆角箱与孤立绿色，打断全页节奏 | 彻底撤掉黑箱与杂绿，全站严格锁定 **「炭黑 `#181D21` + 浅石白 `#F4F5F4` + 纯白 `#FFFFFF` + 青蓝 `#14A3C7`」** 四色体系与 `0px/4px` 锐利建筑微角，形成 `深炭首屏 → 纯白 → 浅石白 → 纯白 → 浅石白 → 深炭页脚` 的丝滑交替节奏。 |
 | **悬停零跳变修复** | 悬停改变 `padding-right` 引发次级文字折行跳变 | 行内改为**固定双行结构**（主标题在上、次级说明在下），锁定内边距，仅对右箭头做 GPU 位移 `translateX(5px)`，实测偏移 `0px`。 |
 | **动效与交互升级** | 页面静态偏平，缺乏节奏变化 | 引入 **4 组原生滚动主题编排 + 3 组悬停背景扫色/快门动画 + 子导航 ScrollSpy 联动**，全部使用 `cubic-bezier(0.22, 1, 0.36, 1)` 电影级阻尼缓动。 |
 
@@ -51,22 +51,22 @@
 
 ---
 
-### 3. Compliance Suites · 配色方案 A（曜石炭 + 鼠尾草绿）与零跳变悬停扫色
-* 外层宏容器切换为纯正中性曜石炭 `#141618` 与暖银灰同心圆弧（随页面滚动产生 `0°→18°` 极缓视差旋转）；右侧列表固定双行排布，悬停时背景层从左至右丝滑铺色并亮起左侧石板绿边界线，主次文字 `0px` 跳变。
+### 3. Compliance Suites · 去黑箱浅石白建筑贯通与零跳变悬停扫色
+* 撤掉突兀黑箱与大圆角，采用全宽浅石白 `#F4F5F4` 托底（搭配随滚动极缓旋转的浅灰同心圆弧）+ 纯白 `4px` 锐利套件卡 + 全站统一 `#14A3C7` 标签；右侧列表固定双行排布，悬停时背景层从左至右丝滑铺入极淡青雾 `#EBF4F7` 并亮起左侧青蓝细线，主次文字 `0px` 跳变。
 
-![Compliance Suites — Palette A Obsidian and Sage-Mint Hover](docs/screenshots/editorial-v2.1/03-compliance-suites.png)
+![Compliance Suites — Contextual Stone and Cerulean-Mist Hover](docs/screenshots/editorial-v2.1/03-compliance-suites.png)
 
 ---
 
-### 4. 国际协议与互操作规格切换器（EDICOM 极简白底规格表）
-* 用干净的建筑级白底规格参数表替代 AI 拟真终端框；左侧 Tab 悬停时纵向中轴指示条由中心展开，点击 4 个监管/架构领域平滑切换对应合规标准。
+### 4. 国际协议与互操作规格切换器（纯白底 + 浅石白规格表）
+* 与上方浅石白套件区形成精准的明暗交替；左侧 Tab 悬停时纵向中轴指示条由中心展开，点击 4 个监管/架构领域平滑切换对应合规标准。
 
 ![Standards and Interoperability — Clean Spec Switcher](docs/screenshots/editorial-v2.1/04-interoperability.png)
 
 ---
 
-### 5. 杂志级纪实摄影与审计治理指标（Sovos 叙事节奏）
-* 引入自然光欧洲高管协同实拍感纪实图（配合滚动遮罩揭幕动画），并列呈现可核实国际资质（`OpenPeppol AP/SMP`、`11 ISO`、`CMMI Level 5`、`MLPS Level 3`）及匿名化跨国部署指标。
+### 5. 杂志级纪实摄影与审计治理指标（浅石白托底自然衔接）
+* 浅石白底色与欧洲石灰岩办公桌实拍图自然融为一体（配合滚动遮罩揭幕动画），并列呈现可核实国际资质（`OpenPeppol AP/SMP`、`11 ISO`、`CMMI Level 5`、`MLPS Level 3`）及匿名化跨国部署指标。
 
 ![Governance and Rollout Metrics — Editorial Documentary Split](docs/screenshots/editorial-v2.1/05-governance.png)
 
@@ -115,6 +115,7 @@
 * **在线预览**：在腾讯云 **EdgeOne Pages** 控制台进入部署列表，选择 `feat/edicom-sovos-editorial` 分支最新部署即可直接预览（输出目录配置为 `site`）。
 * **本地预览**：克隆仓库后直接用浏览器打开 `site/index.html`，或在项目根目录运行 `python -m http.server 8080 --directory site`。
 * **分支版本记录（随时回退）**：
+  * **最新 `v2.2`**：去黑箱浅石白贯通 + 全页 `纯白 ↔ 浅石白` 上下文交替 + 四色与 `0px/4px` 几何语言 100% 统一。
   * `59f141e` — `v2.1`：配色方案 A（曜石炭 + 鼠尾草绿）、零跳变双行修复、4 组滚动主题动效 + 3 组悬停背景动画。
   * `94b5eb1` — `v2.0`：EDICOM × Sovos 建筑编辑风初版重构基准。
-  * 如需回退至初版基准：`git checkout 94b5eb1 -- site/`（`main` 分支保留了早期的多风格对比版，互不干扰）。
+  * 如需回退至任意历史版：`git checkout <commit_id> -- site/`（`main` 分支保留了早期的多风格对比版，互不干扰）。
