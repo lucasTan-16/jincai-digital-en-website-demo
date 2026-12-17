@@ -1,0 +1,1322 @@
+/* ==========================================================================
+   Jincai Digital — V2 International Homepage Editions (A / B1-Indigo / B2-Emerald)
+   Zero nested borders | Local Outfit + Inter fonts | Responsive Bento & Vector UI
+   ========================================================================== */
+
+@font-face {
+  font-family: "Outfit";
+  src: url("../fonts/outfit-latin-var.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --v2-font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --v2-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --v2-font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  --v2-max-w: 1240px;
+  --v2-radius-xl: 24px;
+  --v2-radius-lg: 18px;
+  --v2-radius-md: 12px;
+  --v2-radius-pill: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   Theme A: Glacier Teal & Distinct Surface Tinting (EDICOM Evolution)
+   Projection-safe contrast (#FFFFFF cards on #EAF2FA / #F2F7FC surfaces)
+   -------------------------------------------------------------------------- */
+body[data-edition="a"] {
+  --v2-bg-main: #ffffff;
+  --v2-bg-alt: #eaf2fa;
+  --v2-bg-subtle: #f3f8fd;
+  --v2-surface-card: #ffffff;
+  --v2-surface-card-on-white: #f2f7fc;
+  --v2-surface-glass: rgba(255, 255, 255, 0.88);
+  --v2-ink-strong: #0b1324;
+  --v2-ink-body: #334155;
+  --v2-ink-muted: #64748b;
+  --v2-accent: #0284c7;
+  --v2-accent-hover: #0369a1;
+  --v2-accent-2: #06b6d4;
+  --v2-accent-soft: rgba(2, 132, 199, 0.10);
+  --v2-accent-text: #0369a1;
+  --v2-accent-gradient: linear-gradient(135deg, #0284c7 0%, #0891b2 100%);
+  --v2-hero-glow: radial-gradient(circle at 76% 32%, rgba(6, 182, 212, 0.14), rgba(2, 132, 199, 0.05) 42%, transparent 70%);
+  --v2-card-shadow: 0 2px 6px rgba(11, 19, 36, 0.04), 0 16px 36px -8px rgba(2, 132, 199, 0.11);
+  --v2-card-shadow-hover: 0 6px 14px rgba(11, 19, 36, 0.06), 0 24px 48px -10px rgba(2, 132, 199, 0.18);
+  --v2-hairline: transparent;
+  --v2-accent-bar: 3px solid #0284c7;
+  --v2-footer-bg: #0b1324;
+}
+
+/* --------------------------------------------------------------------------
+   Theme B1: Editorial Pure White & Electric Indigo (Sovos / Stripe Breakthrough)
+   Pure white canvas + razor typography + whisper spacing hairlines
+   -------------------------------------------------------------------------- */
+body[data-edition="b-indigo"] {
+  --v2-bg-main: #ffffff;
+  --v2-bg-alt: #ffffff;
+  --v2-bg-subtle: #fafaff;
+  --v2-surface-card: #f8f9fc;
+  --v2-surface-card-on-white: #f8f9fc;
+  --v2-surface-glass: rgba(255, 255, 255, 0.84);
+  --v2-ink-strong: #090d16;
+  --v2-ink-body: #374151;
+  --v2-ink-muted: #6b7280;
+  --v2-accent: #4f46e5;
+  --v2-accent-hover: #4338ca;
+  --v2-accent-2: #7c3aed;
+  --v2-accent-soft: rgba(79, 70, 229, 0.08);
+  --v2-accent-text: #4338ca;
+  --v2-accent-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  --v2-hero-glow: radial-gradient(circle at 75% 36%, rgba(99, 102, 241, 0.13), rgba(124, 58, 237, 0.05) 45%, transparent 72%);
+  --v2-card-shadow: none;
+  --v2-card-shadow-hover: 0 20px 40px -15px rgba(79, 70, 229, 0.12);
+  --v2-hairline: rgba(15, 23, 42, 0.06);
+  --v2-accent-bar: none;
+  --v2-footer-bg: #090d16;
+}
+
+/* --------------------------------------------------------------------------
+   Theme B2: Editorial Pure White & Emerald Trust (Financial Compliance)
+   Pure white canvas + Sovereign Forest Ink + Compliance Emerald
+   -------------------------------------------------------------------------- */
+body[data-edition="b-emerald"] {
+  --v2-bg-main: #ffffff;
+  --v2-bg-alt: #ffffff;
+  --v2-bg-subtle: #f7fbf9;
+  --v2-surface-card: #f6faf8;
+  --v2-surface-card-on-white: #f6faf8;
+  --v2-surface-glass: rgba(255, 255, 255, 0.86);
+  --v2-ink-strong: #07130f;
+  --v2-ink-body: #2d3c36;
+  --v2-ink-muted: #5f7069;
+  --v2-accent: #059669;
+  --v2-accent-hover: #047857;
+  --v2-accent-2: #0d9488;
+  --v2-accent-soft: rgba(5, 150, 105, 0.09);
+  --v2-accent-text: #047857;
+  --v2-accent-gradient: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  --v2-hero-glow: radial-gradient(circle at 75% 36%, rgba(16, 185, 129, 0.13), rgba(13, 148, 136, 0.05) 45%, transparent 72%);
+  --v2-card-shadow: none;
+  --v2-card-shadow-hover: 0 20px 40px -15px rgba(5, 150, 105, 0.13);
+  --v2-hairline: rgba(7, 19, 15, 0.06);
+  --v2-accent-bar: none;
+  --v2-footer-bg: #07130f;
+}
+
+/* --------------------------------------------------------------------------
+   Base & Reset Overrides for V2 Homepages
+   -------------------------------------------------------------------------- */
+body.v2-page {
+  margin: 0;
+  font-family: var(--v2-font-sans);
+  background: var(--v2-bg-main);
+  color: var(--v2-ink-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  padding-bottom: 4.5rem; /* Space for floating PK switcher pill */
+  overflow-x: clip;
+}
+
+.v2-page *,
+.v2-page *::before,
+.v2-page *::after {
+  box-sizing: border-box;
+}
+
+.v2-container {
+  width: min(100% - 2.5rem, var(--v2-max-w));
+  margin-inline: auto;
+}
+
+.v2-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle TBD Micro-Pill (No border, quiet warm/neutral tint) */
+.v2-tbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.14rem 0.52rem;
+  border-radius: var(--v2-radius-pill);
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.v2-tbd::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d97706;
+}
+
+/* --------------------------------------------------------------------------
+   Sticky Glassmorphic Global Header (Zero clutter, real EN/CN switch)
+   -------------------------------------------------------------------------- */
+.v2-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.05);
+}
+
+.v2-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 4.5rem;
+}
+
+.v2-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--v2-ink-strong);
+  flex-shrink: 0;
+}
+
+.v2-brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--v2-accent-gradient);
+  color: #ffffff;
+  font-family: var(--v2-font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px -4px var(--v2-accent-soft);
+}
+
+.v2-brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.v2-brand-name {
+  font-family: var(--v2-font-display);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.v2-brand-sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--v2-ink-muted);
+  margin-top: 2px;
+}
+
+.v2-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.v2-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.v2-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.48rem 0.82rem;
+  border-radius: var(--v2-radius-pill);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--v2-ink-body);
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.v2-nav-links a:hover {
+  color: var(--v2-ink-strong);
+  background: var(--v2-accent-soft);
+}
+
+.v2-nav-links a[aria-current="page"] {
+  color: var(--v2-accent-text);
+  background: var(--v2-accent-soft);
+  font-weight: 600;
+}
+
+.v2-header-utils {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* Real Language Switcher: EN (active) / 中文官网 (jcsk100.com) */
+.v2-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem;
+  border-radius: var(--v2-radius-pill);
+  background: rgba(15, 23, 42, 0.045);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.v2-lang-active {
+  padding: 0.24rem 0.58rem;
+  border-radius: var(--v2-radius-pill);
+  background: #ffffff;
+  color: var(--v2-ink-strong);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.v2-lang-link {
+  padding: 0.24rem 0.6rem;
+  color: var(--v2-ink-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.v2-lang-link:hover {
+  color: var(--v2-ink-strong);
+}
+
+.v2-demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.7rem;
+  border-radius: var(--v2-radius-pill);
+  background: rgba(15, 23, 42, 0.04);
+  color: var(--v2-ink-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.v2-demo-pill:hover {
+  background: var(--v2-accent-soft);
+  color: var(--v2-accent-text);
+}
+
+/* Buttons */
+.v2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--v2-radius-pill);
+  font-family: var(--v2-font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  white-space: nowrap;
+}
+
+.v2-btn-sm {
+  padding: 0.54rem 1.05rem;
+  font-size: 0.85rem;
+}
+
+.v2-btn-primary {
+  background: var(--v2-accent-gradient);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.22);
+}
+
+.v2-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -6px rgba(15, 23, 42, 0.3);
+}
+
+.v2-btn-ghost {
+  background: var(--v2-accent-soft);
+  color: var(--v2-accent-text);
+}
+
+.v2-btn-ghost:hover {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--v2-ink-strong);
+}
+
+/* Mobile Menu Toggle */
+.v2-mobile-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.8rem;
+  border-radius: var(--v2-radius-pill);
+  border: none;
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--v2-ink-strong);
+  font-family: var(--v2-font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section (Generous Breathing Room: >= 72px–96px, 0 nested boxes)
+   -------------------------------------------------------------------------- */
+.v2-hero {
+  position: relative;
+  padding-block: clamp(3.5rem, 6.5vw, 5.75rem) clamp(3.5rem, 6vw, 5.25rem);
+  background-image: var(--v2-hero-glow);
+  overflow: hidden;
+}
+
+/* Subtle Sovos-inspired parallel compliance background lines for B editions */
+body[data-edition^="b-"] .v2-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 119px,
+    rgba(15, 23, 42, 0.025) 120px
+  );
+  pointer-events: none;
+}
+
+.v2-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: center;
+}
+
+.v2-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.85rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--v2-accent-soft);
+  color: var(--v2-accent-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.v2-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--v2-accent);
+  box-shadow: 0 0 0 4px var(--v2-accent-soft);
+}
+
+.v2-hero h1 {
+  font-family: var(--v2-font-display);
+  font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--v2-ink-strong);
+  margin: 0 0 1.25rem;
+}
+
+.v2-gradient-text {
+  background: var(--v2-accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.v2-hero-lead {
+  font-size: clamp(1.02rem, 1.35vw, 1.16rem);
+  line-height: 1.62;
+  color: var(--v2-ink-body);
+  max-width: 52ch;
+  margin: 0 0 2rem;
+}
+
+.v2-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 2.4rem;
+}
+
+/* Typographic Trust Strip (Borderless, clean tabular alignment) */
+.v2-trust-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-top: 1.6rem;
+  box-shadow: inset 0 1px 0 rgba(15, 23, 42, 0.07);
+}
+
+.v2-trust-metric strong {
+  display: block;
+  font-family: var(--v2-font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--v2-ink-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.v2-trust-metric span {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--v2-ink-muted);
+  margin-top: 0.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Visual A: Isometric Global Ecosystem & Standard Flow Diagram
+   -------------------------------------------------------------------------- */
+.v2-flow-stage {
+  position: relative;
+  border-radius: var(--v2-radius-xl);
+  background: linear-gradient(160deg, #f3f8fe 0%, #e6f0fb 100%);
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  box-shadow: var(--v2-card-shadow);
+}
+
+.v2-flow-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--v2-accent-text);
+}
+
+.v2-flow-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes v2DashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.v2-animated-stream {
+  stroke-dasharray: 6 6;
+  animation: v2DashFlow 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-animated-stream {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Hero Visual B (B1 & B2): Abstract World Map + Floating Glass Compliance Nodes
+   0 fabricated country pins — verified standards telemetry cards
+   -------------------------------------------------------------------------- */
+.v2-map-stage {
+  position: relative;
+  min-height: 430px;
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-bg-subtle);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.v2-world-svg {
+  width: 100%;
+  height: auto;
+  opacity: 0.9;
+}
+
+.v2-float-card {
+  position: absolute;
+  background: var(--v2-surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 0.85rem 1.05rem;
+  box-shadow: 0 14px 34px -8px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+  max-width: 235px;
+}
+
+.v2-float-card-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--v2-accent-text);
+  margin-bottom: 0.25rem;
+}
+
+.v2-float-card-title {
+  font-family: var(--v2-font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--v2-ink-strong);
+  line-height: 1.25;
+}
+
+.v2-float-card-meta {
+  font-size: 0.74rem;
+  color: var(--v2-ink-muted);
+  margin-top: 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.v2-pos-tl { top: 1.35rem; left: 1.35rem; }
+.v2-pos-tr { top: 1.5rem; right: 1.35rem; }
+.v2-pos-bl { bottom: 1.4rem; left: 1.35rem; }
+.v2-pos-br { bottom: 1.35rem; right: 1.35rem; }
+
+/* --------------------------------------------------------------------------
+   Sections & Editorial Headings (>= 72px-96px vertical whitespace)
+   -------------------------------------------------------------------------- */
+.v2-section {
+  padding-block: clamp(4.5rem, 7vw, 6.5rem);
+  background: var(--v2-bg-main);
+}
+
+.v2-section-alt {
+  padding-block: clamp(4.5rem, 7vw, 6.5rem);
+  background: var(--v2-bg-alt);
+}
+
+body[data-edition^="b-"] .v2-section-alt {
+  box-shadow: inset 0 1px 0 var(--v2-hairline), inset 0 -1px 0 var(--v2-hairline);
+}
+
+.v2-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.v2-section-header h2 {
+  font-family: var(--v2-font-display);
+  font-size: clamp(1.85rem, 3.1vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: var(--v2-ink-strong);
+  margin: 0.45rem 0 0;
+  max-width: 22ch;
+}
+
+.v2-section-sub {
+  font-size: 1rem;
+  color: var(--v2-ink-muted);
+  max-width: 44ch;
+  margin: 0;
+}
+
+.v2-kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--v2-accent-text);
+}
+
+/* --------------------------------------------------------------------------
+   Asymmetric Bento Grid (Zero Nested Borders, <= 20 words per card!)
+   -------------------------------------------------------------------------- */
+.v2-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.65rem;
+}
+
+.v2-bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.6rem, 2.6vw, 2.2rem);
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-surface-card);
+  box-shadow: var(--v2-card-shadow);
+  border-top: var(--v2-accent-bar);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* On pure white sections in Edition A, give cards distinct tint or white-on-ice */
+body[data-edition="a"] .v2-section .v2-bento-card {
+  background: var(--v2-surface-card-on-white);
+}
+body[data-edition="a"] .v2-section-alt .v2-bento-card {
+  background: #ffffff;
+}
+
+.v2-bento-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--v2-card-shadow-hover);
+}
+
+.v2-span-7 { grid-column: span 7; }
+.v2-span-5 { grid-column: span 5; }
+.v2-span-4 { grid-column: span 4; }
+.v2-span-6 { grid-column: span 6; }
+
+.v2-card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--v2-radius-pill);
+  background: var(--v2-accent-soft);
+  color: var(--v2-accent-text);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.v2-bento-card h3 {
+  font-family: var(--v2-font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--v2-ink-strong);
+  margin: 0.75rem 0 0.5rem;
+}
+
+.v2-bento-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--v2-ink-body);
+  max-width: 46ch;
+}
+
+/* Borderless inline UI micro-slice inside flagship Bento cards */
+.v2-micro-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--v2-radius-md);
+  background: rgba(255, 255, 255, 0.72);
+  font-family: var(--v2-font-mono);
+  font-size: 0.76rem;
+  color: var(--v2-ink-strong);
+}
+
+body[data-edition="a"] .v2-section-alt .v2-micro-flow {
+  background: #f1f6fc;
+}
+
+.v2-micro-arrow {
+  color: var(--v2-accent);
+  font-weight: 700;
+}
+
+.v2-micro-status {
+  margin-left: auto;
+  color: #059669;
+  font-weight: 700;
+}
+
+.v2-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--v2-accent-text);
+  margin-top: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Single-Pane Architecture & Compliance Switcher (Tabs)
+   -------------------------------------------------------------------------- */
+.v2-tablist {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.38rem;
+  border-radius: var(--v2-radius-pill);
+  background: rgba(15, 23, 42, 0.05);
+  margin-bottom: 2.2rem;
+}
+
+body[data-edition="a"] .v2-section-alt .v2-tablist {
+  background: #dce8f5;
+}
+
+.v2-tab-btn {
+  padding: 0.62rem 1.2rem;
+  border-radius: var(--v2-radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--v2-ink-body);
+  font-family: var(--v2-font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.v2-tab-btn[aria-selected="true"] {
+  background: #ffffff;
+  color: var(--v2-ink-strong);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.v2-tab-btn:hover:not([aria-selected="true"]) {
+  color: var(--v2-ink-strong);
+}
+
+.v2-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: center;
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-surface-card);
+  box-shadow: var(--v2-card-shadow);
+}
+
+body[data-edition="a"] .v2-section-alt .v2-workbench {
+  background: #ffffff;
+}
+
+.v2-workbench h3 {
+  font-family: var(--v2-font-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--v2-ink-strong);
+  margin: 0.6rem 0 0.75rem;
+}
+
+.v2-workbench-lead {
+  font-size: 0.98rem;
+  color: var(--v2-ink-body);
+  margin: 0 0 1.4rem;
+}
+
+.v2-clean-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.6rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.v2-clean-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  font-size: 0.91rem;
+  color: var(--v2-ink-body);
+}
+
+.v2-clean-list li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--v2-accent);
+  flex-shrink: 0;
+  transform: translateY(-1px);
+}
+
+/* Dark Slate Telemetry Preview Slice (High contrast developer/CFO console look) */
+.v2-console-slice {
+  border-radius: var(--v2-radius-lg);
+  background: var(--v2-footer-bg);
+  color: #f8fafc;
+  padding: 1.5rem 1.65rem;
+  box-shadow: 0 20px 40px -15px rgba(9, 13, 22, 0.35);
+}
+
+.v2-console-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--v2-font-mono);
+  font-size: 0.74rem;
+  color: #94a3b8;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.v2-console-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.v2-console-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.v2-console-rows {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.v2-console-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.68rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.83rem;
+}
+
+.v2-console-row code {
+  font-family: var(--v2-font-mono);
+  color: #e2e8f0;
+  font-size: 0.79rem;
+}
+
+.v2-status-ok {
+  font-family: var(--v2-font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--v2-radius-pill);
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Industry Rollouts & Sovereign Governance Strip
+   -------------------------------------------------------------------------- */
+.v2-rollout-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.65rem;
+}
+
+.v2-rollout-item {
+  padding: 1.75rem;
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-surface-card);
+  box-shadow: var(--v2-card-shadow);
+}
+
+body[data-edition="a"] .v2-section .v2-rollout-item {
+  background: var(--v2-surface-card-on-white);
+}
+
+.v2-rollout-metric {
+  font-family: var(--v2-font-display);
+  font-size: 2rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  color: var(--v2-accent);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.v2-rollout-item h3 {
+  font-family: var(--v2-font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--v2-ink-strong);
+  margin: 0.65rem 0 0.4rem;
+}
+
+.v2-rollout-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--v2-ink-body);
+}
+
+/* Executive CTA Band */
+.v2-cta-band {
+  border-radius: var(--v2-radius-xl);
+  background: var(--v2-footer-bg);
+  color: #ffffff;
+  padding: clamp(2.4rem, 4.5vw, 3.6rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.v2-cta-band::after {
+  content: "";
+  position: absolute;
+  right: -8%;
+  top: -40%;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: var(--v2-accent-gradient);
+  opacity: 0.22;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.v2-cta-band h2 {
+  font-family: var(--v2-font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.5rem;
+}
+
+.v2-cta-band p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.74);
+  max-width: 48ch;
+  font-size: 0.96rem;
+}
+
+/* --------------------------------------------------------------------------
+   Footer (Dark Anchor Slate — Universal International Enterprise Pattern)
+   -------------------------------------------------------------------------- */
+.v2-footer {
+  background: var(--v2-footer-bg);
+  color: rgba(255, 255, 255, 0.78);
+  padding-block: 4rem 5.5rem;
+  font-size: 0.88rem;
+}
+
+.v2-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.v2-footer h3 {
+  font-family: var(--v2-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  margin: 0 0 1rem;
+}
+
+.v2-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.v2-footer a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.v2-footer a:hover {
+  color: #ffffff;
+}
+
+.v2-footer-bottom {
+  padding-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+/* --------------------------------------------------------------------------
+   Floating Homepage Design PK Switcher Dock (All Pages)
+   -------------------------------------------------------------------------- */
+.pk-switcher {
+  position: fixed;
+  left: 50%;
+  bottom: 1.1rem;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(11, 19, 36, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 16px 38px -6px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  max-width: calc(100vw - 1.25rem);
+  overflow-x: auto;
+}
+
+.pk-switcher-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  padding-inline: 0.55rem 0.35rem;
+  white-space: nowrap;
+}
+
+.pk-switcher a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pk-switcher a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pk-switcher a.is-active {
+  background: #ffffff;
+  color: #090d16;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.pk-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pk-short {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (Tablet & Mobile 390x844 Zero Overflow)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1040px) {
+  .v2-hero-grid,
+  .v2-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .v2-span-7,
+  .v2-span-5,
+  .v2-span-4,
+  .v2-span-6 {
+    grid-column: span 6;
+  }
+
+  .v2-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .v2-header-inner {
+    gap: 0.6rem;
+  }
+
+  .v2-nav-group {
+    gap: 0.5rem;
+  }
+
+  .v2-mobile-toggle {
+    display: inline-flex;
+    order: 2;
+  }
+
+  .v2-header-utils {
+    order: 1;
+    gap: 0.4rem;
+  }
+
+  .v2-demo-pill {
+    display: none;
+  }
+
+  .v2-nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 1rem;
+    right: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.85rem;
+    border-radius: var(--v2-radius-lg);
+    background: #ffffff;
+    box-shadow: 0 20px 44px -10px rgba(15, 23, 42, 0.22);
+  }
+
+  .v2-nav-links.is-open {
+    display: flex;
+  }
+
+  .v2-nav-links a {
+    padding: 0.7rem 0.9rem;
+  }
+
+  .v2-header-cta {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .v2-container {
+    width: min(100% - 1.75rem, var(--v2-max-w));
+  }
+
+  .v2-brand {
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .v2-brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 0.88rem;
+  }
+
+  .v2-brand-name {
+    font-size: 0.98rem;
+  }
+
+  .v2-brand-name .v2-tbd,
+  .v2-brand-sub {
+    display: none;
+  }
+
+  .v2-lang-switch {
+    font-size: 0.7rem;
+  }
+
+  .v2-lang-active,
+  .v2-lang-link {
+    padding: 0.2rem 0.45rem;
+  }
+
+  .v2-mobile-toggle {
+    padding: 0.42rem 0.68rem;
+    font-size: 0.8rem;
+  }
+
+  .v2-trust-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .v2-bento-grid,
+  .v2-rollout-grid,
+  .v2-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .v2-span-7,
+  .v2-span-5,
+  .v2-span-4,
+  .v2-span-6 {
+    grid-column: 1 / -1;
+  }
+
+  /* Stack floating glass cards cleanly on mobile map stage so zero clipping occurs */
+  .v2-map-stage {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    min-height: auto;
+    padding: 1.15rem;
+  }
+
+  .v2-float-card {
+    position: static;
+    max-width: none;
+  }
+
+  .pk-switcher {
+    gap: 0.22rem;
+    padding: 0.32rem 0.4rem;
+    overflow: hidden;
+  }
+
+  .pk-switcher-label,
+  .pk-full {
+    display: none;
+  }
+
+  .pk-short {
+    display: inline;
+  }
+
+  .pk-switcher a {
+    padding: 0.36rem 0.58rem;
+    font-size: 0.72rem;
+    gap: 0.3rem;
+  }
+}

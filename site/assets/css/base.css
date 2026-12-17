@@ -619,3 +619,91 @@ ul, ol { margin-block: 0; padding-inline-start: 1.25rem; }
     outline: 2px solid Highlight;
   }
 }
+
+/* Floating Homepage Style PK Switcher Dock (available on subpages too) */
+.pk-switcher {
+  position: fixed;
+  left: 50%;
+  bottom: 1.1rem;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(11, 19, 36, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 16px 38px -6px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  max-width: calc(100vw - 1.25rem);
+  overflow-x: auto;
+}
+
+.pk-switcher-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  padding-inline: 0.55rem 0.35rem;
+  white-space: nowrap;
+}
+
+.pk-switcher a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pk-switcher a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pk-switcher a.is-active {
+  background: #ffffff;
+  color: #090d16;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.pk-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pk-short {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .pk-switcher {
+    gap: 0.22rem;
+    padding: 0.32rem 0.4rem;
+    overflow: hidden;
+  }
+  .pk-switcher-label,
+  .pk-full {
+    display: none;
+  }
+  .pk-short {
+    display: inline;
+  }
+  .pk-switcher a {
+    padding: 0.36rem 0.58rem;
+    font-size: 0.72rem;
+    gap: 0.3rem;
+  }
+}

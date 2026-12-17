@@ -4,315 +4,406 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Jincai Digital | Global E-Invoicing &amp; Enterprise Tax Compliance Platform (V1 Demo)</title>
-  <meta name="description" content="Enterprise global e-invoicing, cross-border VAT/GST and direct tax compliance, BEPS 2.0 Pillar Two, and AI-driven tax digitization platform.">
+  <title>Jincai Digital | Global E-Invoicing &amp; Tax Compliance Infrastructure (Edition A)</title>
+  <meta name="description" content="Enterprise global e-invoicing, OpenPeppol AP/SMP connectivity, VAT/GST, BEPS 2.0 Pillar Two, and China smart tax infrastructure.">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="preload" href="assets/fonts/outfit-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/v2-home.css">
 </head>
-<body>
-  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
-
-  <div class="demo-ribbon" role="note" aria-label="Demonstration version notice">
-    <div class="container demo-ribbon-inner">
-      <span><strong>V1 English Demo Preview:</strong> Layout aligned with <code>www.jcsk100.com</code>. Unconfirmed items are marked <span class="tbd-badge">Placeholder / TBD</span>.</span>
-      <a href="contact.html#tbd-summary">Review Pending Confirmations</a>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="site-logo" href="index.html" aria-label="Jincai Digital Home">
-        <img src="assets/images/favicon.svg" alt="" width="36" height="36">
-        <span class="site-logo-text">
-          <span class="site-logo-name">Jincai Digital <span class="tbd-badge" data-status="tbd">Brand TBD</span></span>
-          <span class="site-logo-sub">Financial Intelligence Tax</span>
+<body class="v2-page" data-edition="a">
+  <!-- Sticky Glassmorphic Global Navigation -->
+  <header class="v2-header">
+    <div class="v2-container v2-header-inner">
+      <a class="v2-brand" href="index.html" aria-label="Jincai Digital Home">
+        <span class="v2-brand-mark" aria-hidden="true">JC</span>
+        <span class="v2-brand-copy">
+          <span class="v2-brand-name">Jincai Digital <span class="v2-tbd">Brand TBD</span></span>
+          <span class="v2-brand-sub">Global Tax Infrastructure</span>
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
-        <button
-          class="menu-button"
-          type="button"
-          popovertarget="site-menu"
-          popovertargetaction="toggle"
-          aria-controls="site-menu"
-          aria-expanded="false"
-        >
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
+      <nav class="v2-nav-group" aria-label="Primary">
+        <button class="v2-mobile-toggle" type="button" data-v2-menu-toggle aria-expanded="false" aria-controls="v2-primary-menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <span>Menu</span>
         </button>
 
-        <ul id="site-menu" class="site-menu" popover="auto">
+        <ul id="v2-primary-menu" class="v2-nav-links">
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="products.html">Products</a></li>
           <li><a href="solutions.html">Solutions</a></li>
           <li><a href="about.html">About Us</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
-          <li class="nav-cta-mobile"><a class="btn btn-primary" href="contact.html#consultation">Book a Consultation</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
 
-        <a class="btn btn-primary header-cta" href="contact.html#consultation">Book a Consultation</a>
+        <div class="v2-header-utils">
+          <a class="v2-demo-pill" href="contact.html#tbd-summary" title="View unconfirmed demo placeholders">
+            <span>V2 Preview · TBD Notes</span>
+          </a>
+          <div class="v2-lang-switch" role="group" aria-label="Language selector">
+            <span class="v2-lang-active" aria-current="true">EN</span>
+            <a class="v2-lang-link" href="https://www.jcsk100.com" target="_blank" rel="noopener">中文 ↗</a>
+          </div>
+          <a class="v2-btn v2-btn-primary v2-btn-sm v2-header-cta" href="contact.html#consultation">Book a Demo</a>
+        </div>
       </nav>
     </div>
   </header>
 
-  <!-- Signature Right-Side Floating Dock (from jcsk100.com) -->
-  <aside class="floating-dock" aria-label="Quick contact shortcuts">
-    <a class="dock-item" href="contact.html#consultation" aria-label="Hotline information">
-      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-      </svg>
-      <span class="dock-tooltip">China Hotline: 400-678-3980 · Intl: TBD</span>
-    </a>
-    <span class="dock-divider" aria-hidden="true"></span>
-    <a class="dock-item" href="contact.html#consultation" aria-label="Open inquiry form">
-      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-      </svg>
-      <span class="dock-tooltip">Inquiry Form</span>
-    </a>
-  </aside>
-
-  <main id="main-content" tabindex="-1">
-    <!-- Band 1: Light White Hero + 4 Floating Quick-Access Cards (mirroring .section-banner) -->
-    <section class="home-banner" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <span class="eyebrow">Global TaxTech &amp; Compliance Platform</span>
-            <h1 id="hero-title">Unified Global E-Invoicing &amp; AI-Driven Tax Compliance</h1>
-            <p class="hero-lead">
-              Built for multinational corporations and outbound groups—connecting ERP workflows to OpenPeppol networks, multi-jurisdiction VAT/GST &amp; direct tax engines, BEPS 2.0 Pillar Two readiness, and China enterprise tax digitization.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="products.html">Explore Products</a>
-              <a class="btn btn-secondary" href="solutions.html">Global Solutions</a>
-            </div>
-            <div class="hero-facts">
-              <span><strong>OpenPeppol</strong> Certified AP &amp; SMP</span>
-              <span><strong>11 ISO</strong> International Standards</span>
-              <span><strong>CMMI Level 5</strong> Engineering</span>
-              <span><span class="tbd-badge" data-status="tbd">Country Count TBD</span></span>
-            </div>
+  <main id="main-content">
+    <!-- Section 1: Hero with Isometric Global Ecosystem & Standard Flow Topology -->
+    <section class="v2-hero" aria-labelledby="hero-heading">
+      <div class="v2-container v2-hero-grid">
+        <div>
+          <div class="v2-eyebrow">
+            <span class="v2-pulse-dot" aria-hidden="true"></span>
+            <span>Global E-Invoicing &amp; Tax Infrastructure</span>
+          </div>
+          <h1 id="hero-heading">
+            One Compliance Mesh for <span class="v2-gradient-text">Global E-Invoicing</span> &amp; Enterprise Tax.
+          </h1>
+          <p class="v2-hero-lead">
+            Connect SAP, Oracle, and regional ERPs directly to OpenPeppol networks, multi-jurisdiction VAT/GST, BEPS 2.0 Pillar Two, and China’s digital tax ecosystem.
+          </p>
+          <div class="v2-hero-actions">
+            <a class="v2-btn v2-btn-primary" href="products.html">
+              <span>Explore Platform</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="v2-btn v2-btn-ghost" href="solutions.html">Global Architecture</a>
           </div>
 
-          <div class="hero-diagram" aria-label="1+2+N Global Tax Hub architecture">
-            <div class="diagram-header">
-              <span>1+2+N Global Tax Hub</span>
-              <span>Cross-Border Ready</span>
+          <div class="v2-trust-strip" aria-label="Verified credentials">
+            <div class="v2-trust-metric">
+              <strong>OpenPeppol</strong>
+              <span>Certified AP &amp; SMP</span>
             </div>
-            <div class="diagram-layer">
-              <div class="diagram-layer-title">Enterprise &amp; Commerce Inputs</div>
-              <div class="diagram-pills">
-                <span class="diagram-pill">ERP (SAP / Oracle / Kingdee / Yonyou)</span>
-                <span class="diagram-pill">Cross-Border E-Commerce</span>
-              </div>
+            <div class="v2-trust-metric">
+              <strong>11 ISO</strong>
+              <span>Security &amp; Quality Certs</span>
             </div>
-            <div class="diagram-connector" aria-hidden="true">▼ &nbsp; Standard APIs &amp; Jlinker Integration &nbsp; ▼</div>
-            <div class="diagram-layer diagram-layer-highlight">
-              <div class="diagram-layer-title">Unified Compliance &amp; AI Core</div>
-              <div class="diagram-pills">
-                <span class="diagram-pill">Global E-Invoicing</span>
-                <span class="diagram-pill">VAT / GST Engine</span>
-                <span class="diagram-pill">BEPS 2.0 &amp; CbCR</span>
-                <span class="diagram-pill">AI Tax Knowledge</span>
-              </div>
+            <div class="v2-trust-metric">
+              <strong>CMMI L5</strong>
+              <span>Maturity &amp; MLPS L3</span>
             </div>
-            <div class="diagram-connector" aria-hidden="true">▼ &nbsp; Regulatory Exchange &nbsp; ▼</div>
-            <div class="diagram-layer">
-              <div class="diagram-layer-title">Global Standards &amp; Authorities</div>
-              <div class="diagram-pills">
-                <span class="diagram-pill">OpenPeppol AP/SMP</span>
-                <span class="diagram-pill">UBL / Factur-X / XRechnung</span>
-                <span class="diagram-pill">China Leqi</span>
-              </div>
+            <div class="v2-trust-metric">
+              <strong>Global Scope</strong>
+              <span><span class="v2-tbd">Jurisdictions TBD</span></span>
             </div>
           </div>
         </div>
 
-        <!-- Lower Hero 4 Quick-Access Cards (mirroring .banner-page-quicks) -->
-        <div class="quick-cards" aria-label="Four core platform pillars">
-          <a class="quick-card" href="products.html#global-einvoicing">
-            <div class="quick-card-head">
-              <span class="quick-card-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </span>
-              <span class="quick-card-title">Global Tax &amp; Peppol</span>
+        <!-- Custom Vector Data-Flow Diagram (0 nested HTML borders, EDICOM-grade schematic) -->
+        <div class="v2-flow-stage" aria-label="Global Ecosystem and Regulatory Data-Flow Diagram">
+          <div class="v2-flow-caption">
+            <span>Live Architecture · 1+2+N Compliance Mesh</span>
+            <span>Zero-Box Vector Topology</span>
+          </div>
+          <svg class="v2-flow-svg" viewBox="0 0 580 390" role="img" aria-label="ERP systems connecting through Jincai 1+2+N Hub to OpenPeppol, EU e-invoicing formats, OECD Pillar Two, and China Leqi">
+            <defs>
+              <linearGradient id="hubGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#0891b2"/>
+              </linearGradient>
+              <linearGradient id="pipeGradA" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.35"/>
+                <stop offset="50%" stop-color="#0284c7" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.85"/>
+              </linearGradient>
+              <filter id="cardDropA" x="-12%" y="-12%" width="124%" height="130%">
+                <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0b1324" flood-opacity="0.08"/>
+              </filter>
+            </defs>
+
+            <!-- Subtle isometric grid dots -->
+            <g fill="#0284c7" fill-opacity="0.12">
+              <circle cx="40" cy="30" r="1.5"/><circle cx="100" cy="30" r="1.5"/><circle cx="160" cy="30" r="1.5"/>
+              <circle cx="420" cy="30" r="1.5"/><circle cx="480" cy="30" r="1.5"/><circle cx="540" cy="30" r="1.5"/>
+              <circle cx="40" cy="365" r="1.5"/><circle cx="100" cy="365" r="1.5"/><circle cx="480" cy="365" r="1.5"/><circle cx="540" cy="365" r="1.5"/>
+            </g>
+
+            <!-- Connection Conduits (Base + Animated Pulse Stream) -->
+            <g fill="none" stroke="#cbd5e1" stroke-width="1.75">
+              <path d="M162 84 C192 84, 192 155, 214 170"/>
+              <path d="M162 195 L214 195"/>
+              <path d="M162 306 C192 306, 192 235, 214 220"/>
+
+              <path d="M366 164 C392 164, 392 66, 418 66"/>
+              <path d="M366 184 C392 184, 392 152, 418 152"/>
+              <path d="M366 206 C392 206, 392 238, 418 238"/>
+              <path d="M366 226 C392 226, 392 324, 418 324"/>
+            </g>
+
+            <g fill="none" stroke="url(#pipeGradA)" stroke-width="2.2" class="v2-animated-stream">
+              <path d="M162 84 C192 84, 192 155, 214 170"/>
+              <path d="M162 195 L214 195"/>
+              <path d="M162 306 C192 306, 192 235, 214 220"/>
+              <path d="M366 164 C392 164, 392 66, 418 66"/>
+              <path d="M366 184 C392 184, 392 152, 418 152"/>
+              <path d="M366 206 C392 206, 392 238, 418 238"/>
+              <path d="M366 226 C392 226, 392 324, 418 324"/>
+            </g>
+
+            <!-- Left Column: Enterprise Inputs -->
+            <g filter="url(#cardDropA)">
+              <rect x="14" y="50" width="148" height="68" rx="14" fill="#ffffff"/>
+              <circle cx="34" cy="74" r="5" fill="#0284c7"/>
+              <text x="46" y="78" font-family="Outfit, sans-serif" font-size="12.5" font-weight="700" fill="#0b1324">Global ERPs</text>
+              <text x="28" y="99" font-family="Inter, sans-serif" font-size="10.5" fill="#64748b">SAP · Oracle · Kingdee</text>
+
+              <rect x="14" y="161" width="148" height="68" rx="14" fill="#ffffff"/>
+              <circle cx="34" cy="185" r="5" fill="#0891b2"/>
+              <text x="46" y="189" font-family="Outfit, sans-serif" font-size="12.5" font-weight="700" fill="#0b1324">E-Commerce</text>
+              <text x="28" y="210" font-family="Inter, sans-serif" font-size="10.5" fill="#64748b">Multi-Platform Orders</text>
+
+              <rect x="14" y="272" width="148" height="68" rx="14" fill="#ffffff"/>
+              <circle cx="34" cy="296" r="5" fill="#0284c7"/>
+              <text x="46" y="300" font-family="Outfit, sans-serif" font-size="12.5" font-weight="700" fill="#0b1324">Group FSSC</text>
+              <text x="28" y="321" font-family="Inter, sans-serif" font-size="10.5" fill="#64748b">Treasury &amp; Bank Streams</text>
+            </g>
+
+            <!-- Center Isometric Core: Jincai 1+2+N Hub -->
+            <g filter="url(#cardDropA)">
+              <rect x="206" y="74" width="168" height="242" rx="22" fill="#ffffff"/>
+              <rect x="218" y="88" width="144" height="46" rx="12" fill="#eaf2fa"/>
+              <text x="290" y="108" text-anchor="middle" font-family="Outfit, sans-serif" font-size="11" font-weight="700" fill="#0369a1">JLINKER API BUS</text>
+              <text x="290" y="123" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#475569">Schema &amp; FX Normalization</text>
+
+              <rect x="218" y="144" width="144" height="102" rx="14" fill="url(#hubGradA)"/>
+              <text x="290" y="170" text-anchor="middle" font-family="Outfit, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">1+2+N Tax Core</text>
+              <text x="290" y="190" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#e0f2fe">• E-Invoicing Transformation</text>
+              <text x="290" y="207" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#e0f2fe">• VAT/GST &amp; Direct Tax AI</text>
+              <text x="290" y="224" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#e0f2fe">• 40+ Pre-Filing Risk Rules</text>
+
+              <rect x="218" y="256" width="144" height="46" rx="12" fill="#eaf2fa"/>
+              <text x="290" y="276" text-anchor="middle" font-family="Outfit, sans-serif" font-size="10.5" font-weight="700" fill="#0b1324">3-TIER DATA VAULT</text>
+              <text x="290" y="291" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#475569">Local · Regional · HQ Isolation</text>
+            </g>
+
+            <!-- Right Column: Verified Global Standards & Authorities -->
+            <g filter="url(#cardDropA)">
+              <rect x="418" y="34" width="148" height="64" rx="14" fill="#ffffff"/>
+              <text x="432" y="60" font-family="Outfit, sans-serif" font-size="12" font-weight="700" fill="#0b1324">OpenPeppol</text>
+              <text x="432" y="79" font-family="Inter, sans-serif" font-size="10" fill="#0284c7" font-weight="600">Certified AP &amp; SMP</text>
+
+              <rect x="418" y="120" width="148" height="64" rx="14" fill="#ffffff"/>
+              <text x="432" y="146" font-family="Outfit, sans-serif" font-size="12" font-weight="700" fill="#0b1324">Global Schemas</text>
+              <text x="432" y="165" font-family="Inter, sans-serif" font-size="10" fill="#64748b">UBL · Factur-X · XRechnung</text>
+
+              <rect x="418" y="206" width="148" height="64" rx="14" fill="#ffffff"/>
+              <text x="432" y="232" font-family="Outfit, sans-serif" font-size="12" font-weight="700" fill="#0b1324">OECD BEPS 2.0</text>
+              <text x="432" y="251" font-family="Inter, sans-serif" font-size="10" fill="#64748b">Pillar Two · CbCR · GIR</text>
+
+              <rect x="418" y="292" width="148" height="64" rx="14" fill="#ffffff"/>
+              <text x="432" y="318" font-family="Outfit, sans-serif" font-size="12" font-weight="700" fill="#0b1324">China Leqi Gateway</text>
+              <text x="432" y="337" font-family="Inter, sans-serif" font-size="10" fill="#64748b">36 Tax Bureaus · 43 APIs</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Glacier Surface-Tinted Asymmetric Bento Grid (0 nested borders, <= 20 words/card) -->
+    <section class="v2-section-alt" aria-labelledby="bento-heading">
+      <div class="v2-container">
+        <div class="v2-section-header">
+          <div>
+            <span class="v2-kicker">Modular Compliance Architecture</span>
+            <h2 id="bento-heading">Engineered for Continuous Cross-Border Mandates</h2>
+          </div>
+          <p class="v2-section-sub">
+            Distinct surface layering replaces cluttered outlines—giving finance and IT leaders instant clarity across five core domains.
+          </p>
+        </div>
+
+        <div class="v2-bento-grid">
+          <a class="v2-bento-card v2-span-7" href="products.html#global-einvoicing">
+            <div>
+              <span class="v2-card-chip">OpenPeppol Certified AP &amp; SMP</span>
+              <h3>Global E-Invoicing Exchange</h3>
+              <p>Exchange UBL, PEPPOL BIS, Factur-X, and XRechnung invoices natively through our certified OpenPeppol AP/SMP infrastructure.</p>
             </div>
-            <p class="quick-card-desc">
-              Multi-country e-invoicing, OpenPeppol AP/SMP exchange, VAT/GST, CIT, CbCR, and BEPS 2.0 Pillar Two governance.
-            </p>
+            <div class="v2-micro-flow" aria-hidden="true">
+              <span>ERP Payload</span>
+              <span class="v2-micro-arrow">→</span>
+              <span>EN-16931 / BIS 3.0</span>
+              <span class="v2-micro-arrow">→</span>
+              <span>FX &amp; Archive</span>
+              <span class="v2-micro-status">● Verified</span>
+            </div>
+            <span class="v2-card-link">Explore E-Invoicing <span>→</span></span>
           </a>
 
-          <a class="quick-card" href="products.html#enterprise-china">
-            <div class="quick-card-head">
-              <span class="quick-card-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-              </span>
-              <span class="quick-card-title">Enterprise Smart Tax</span>
+          <a class="v2-bento-card v2-span-5" href="products.html#direct-tax">
+            <div>
+              <span class="v2-card-chip">OECD Pillar Two &amp; CbCR</span>
+              <h3>Global Direct Tax Governance</h3>
+              <p>Automate Pillar Two effective tax rate modeling, CbCR preparation, treaty rules, and cross-border withholding governance.</p>
             </div>
-            <p class="quick-card-desc">
-              Group tax shared services, automated filing across 36 China jurisdictions, risk indicators, and AI + low-code workflows.
-            </p>
+            <div class="v2-micro-flow" aria-hidden="true">
+              <span>CbCR + ETR Engine</span>
+              <span class="v2-micro-status">GIR Ready</span>
+            </div>
+            <span class="v2-card-link">Direct Tax Suite <span>→</span></span>
           </a>
 
-          <a class="quick-card" href="products.html#api-data">
-            <div class="quick-card-head">
-              <span class="quick-card-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-              </span>
-              <span class="quick-card-title">Core Tax APIs &amp; Trade</span>
+          <a class="v2-bento-card v2-span-4" href="products.html#indirect-tax">
+            <div>
+              <span class="v2-card-chip">AI + OCR Extraction</span>
+              <h3>Global Indirect VAT / GST</h3>
+              <p>AI-assisted invoice extraction, multi-jurisdiction rate determination, and 1:1 country VAT or GST return mapping.</p>
             </div>
-            <p class="quick-card-desc">
-              China Digital E-Invoice &amp; <em>Leqi</em> gateways, input/output lifecycle APIs, and 38-workflow export tax rebate automation.
-            </p>
+            <span class="v2-card-link">VAT / GST Engine <span>→</span></span>
           </a>
 
-          <a class="quick-card" href="products.html#api-data">
-            <div class="quick-card-head">
-              <span class="quick-card-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
-              </span>
-              <span class="quick-card-title">Data Tech &amp; AI</span>
+          <a class="v2-bento-card v2-span-4" href="products.html#enterprise-china">
+            <div>
+              <span class="v2-card-chip">36 Provincial Bureaus</span>
+              <h3>China Enterprise Smart Tax</h3>
+              <p>Centralize group tax sharing, 40+ pre-filing risk checks, and one-click filing across 36 provincial bureaus.</p>
             </div>
-            <p class="quick-card-desc">
-              Multi-source invoice, filing, and bank data aggregation plus multilingual AI tax policy intelligence for finance &amp; banking.
-            </p>
+            <span class="v2-card-link">China Smart Tax <span>→</span></span>
+          </a>
+
+          <a class="v2-bento-card v2-span-4" href="products.html#api-data">
+            <div>
+              <span class="v2-card-chip">43 Leqi APIs · 38 Rebate Flows</span>
+              <h3>Tax APIs &amp; AI Intelligence</h3>
+              <p>Embed 43 China Digital E-Invoice functions, export rebate automation, and statutory AI search into any ERP.</p>
+            </div>
+            <span class="v2-card-link">Developer APIs <span>→</span></span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Band 2: Soft Ice-Blue (#F0F8FF) Icon-Tabbed Product Showcase (mirroring .section-service) -->
-    <section class="section section-ice" aria-labelledby="service-heading">
-      <div class="container">
-        <div class="section-head section-head-center">
-          <h2 id="service-heading">Comprehensive, Secure &amp; Reliable TaxTech Products</h2>
-          <p>
-            Select a product category below to preview capabilities across global compliance, enterprise China tax, APIs, and data intelligence.
+    <!-- Section 3: Interactive Single-Pane Operational Workbench (ARIA Tabs) -->
+    <section class="v2-section" aria-labelledby="workbench-heading">
+      <div class="v2-container">
+        <div class="v2-section-header">
+          <div>
+            <span class="v2-kicker">Single Pane of Control</span>
+            <h2 id="workbench-heading">From Disparate ERPs to Unified Statutory Filing</h2>
+          </div>
+          <p class="v2-section-sub">
+            Switch views below to inspect how global headquarters govern cross-border e-invoicing, China FSSC, and sovereign data residency.
           </p>
         </div>
 
         <div data-tabs>
-          <div class="icon-tablist" role="tablist" aria-label="Product categories">
-            <button type="button" role="tab" class="icon-tab-btn" id="home-tab-global" aria-selected="true" tabindex="0" data-tab-target="home-panel-global">
-              <span class="icon-tab-art" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </span>
-              <span>Global Tax &amp; E-Invoicing</span>
-            </button>
-
-            <button type="button" role="tab" class="icon-tab-btn" id="home-tab-enterprise" aria-selected="false" tabindex="-1" data-tab-target="home-panel-enterprise">
-              <span class="icon-tab-art" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
-              </span>
-              <span>Enterprise Smart Tax</span>
-            </button>
-
-            <button type="button" role="tab" class="icon-tab-btn" id="home-tab-api" aria-selected="false" tabindex="-1" data-tab-target="home-panel-api">
-              <span class="icon-tab-art" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              </span>
-              <span>Core Data APIs</span>
-            </button>
-
-            <button type="button" role="tab" class="icon-tab-btn" id="home-tab-data" aria-selected="false" tabindex="-1" data-tab-target="home-panel-data">
-              <span class="icon-tab-art" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-              </span>
-              <span>Data Tech &amp; AI</span>
-            </button>
+          <div class="v2-tablist" role="tablist" aria-label="Operational architecture views">
+            <button type="button" role="tab" class="v2-tab-btn" id="v2a-tab-1" aria-selected="true" tabindex="0" data-tab-target="v2a-panel-1">01 · Global Peppol &amp; VAT</button>
+            <button type="button" role="tab" class="v2-tab-btn" id="v2a-tab-2" aria-selected="false" tabindex="-1" data-tab-target="v2a-panel-2">02 · Group China FSSC</button>
+            <button type="button" role="tab" class="v2-tab-btn" id="v2a-tab-3" aria-selected="false" tabindex="-1" data-tab-target="v2a-panel-3">03 · Leqi &amp; Export Trade</button>
+            <button type="button" role="tab" class="v2-tab-btn" id="v2a-tab-4" aria-selected="false" tabindex="-1" data-tab-target="v2a-panel-4">04 · 3-Tier Data Residency</button>
           </div>
 
-          <div class="tab-panels">
-            <div role="tabpanel" id="home-panel-global" aria-labelledby="home-tab-global" class="tab-panel" tabindex="0">
-              <div class="grid-3">
-                <article class="card card-interactive">
-                  <span class="tag tag-blue">OpenPeppol AP &amp; SMP</span>
-                  <h3>Global E-Invoicing</h3>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary);">UBL / EN-16931, PEPPOL BIS, Factur-X, XRechnung &amp; ZUGFeRD generation with FX sync and audit archiving.</p>
-                  <a href="products.html#global-einvoicing">Details →</a>
-                </article>
-                <article class="card card-interactive">
-                  <span class="tag tag-blue">VAT / GST Engine</span>
-                  <h3>Global Indirect Tax</h3>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary);">OCR + Tax LLM extraction, automated rate determination, and 1:1 country VAT/GST return mapping.</p>
-                  <a href="products.html#indirect-tax">Details →</a>
-                </article>
-                <article class="card card-interactive">
-                  <span class="tag tag-blue">BEPS 2.0 &amp; CbCR</span>
-                  <h3>Global Direct Tax</h3>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary);">CIT, withholding tax, treaty library, transfer pricing, CbCR, and Pillar Two ETR / GIR preparation.</p>
-                  <a href="products.html#direct-tax">Details →</a>
-                </article>
+          <div role="tabpanel" id="v2a-panel-1" aria-labelledby="v2a-tab-1" tabindex="0">
+            <div class="v2-workbench">
+              <div>
+                <span class="v2-card-chip">Cross-Border Compliance</span>
+                <h3>Automated E-Invoicing &amp; Return Mapping</h3>
+                <p class="v2-workbench-lead">Standardize multi-entity ERP data into compliant local XML schemas and country-specific VAT/GST workpapers.</p>
+                <ul class="v2-clean-list">
+                  <li>Certified OpenPeppol Access Point (AP) &amp; Service Metadata Publisher (SMP).</li>
+                  <li>Multi-format generation: UBL, EN-16931, PEPPOL BIS, Factur-X, XRechnung, ZUGFeRD.</li>
+                  <li>OCR + Tax LLM invoice parsing with 1:1 country return validation.</li>
+                </ul>
+                <a class="v2-btn v2-btn-primary v2-btn-sm" href="products.html#global-einvoicing">View Global Specs →</a>
+              </div>
+              <div class="v2-console-slice" aria-label="Simulated compliance pipeline telemetry">
+                <div class="v2-console-head">
+                  <span class="v2-console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>peppol-ap-gateway · schema-check</span>
+                </div>
+                <div class="v2-console-rows">
+                  <div class="v2-console-row"><code>FORMAT · PEPPOL BIS Billing 3.0</code><span class="v2-status-ok">EN-16931 PASS</span></div>
+                  <div class="v2-console-row"><code>HYBRID · Factur-X / ZUGFeRD PDF+XML</code><span class="v2-status-ok">SYNCED</span></div>
+                  <div class="v2-console-row"><code>INDIRECT · Country VAT Return Map</code><span class="v2-status-ok">1:1 MATCH</span></div>
+                  <div class="v2-console-row"><code>PILLAR 2 · Safe Harbor &amp; ETR Ledger</code><span class="v2-status-ok">READY</span></div>
+                </div>
               </div>
             </div>
+          </div>
 
-            <div role="tabpanel" id="home-panel-enterprise" aria-labelledby="home-tab-enterprise" class="tab-panel" hidden="until-found">
-              <div class="grid-3">
-                <article class="card card-interactive">
-                  <span class="tag tag-blue">Group FSSC</span>
-                  <h3>Enterprise Tax Shared Platform</h3>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary);">Centralized multi-entity input/output invoice pooling, tax accounting, and group-wide governance.</p>
-                  <a href="products.html#enterprise-china">Details →</a>
-                </article>
-                <article class="card card-interactive">
-                  <span class="tag tag-blue">36 Tax Regions</span>
-                  <h3>Automated China Tax Filing</h3>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary);">One-click filing across 36 China provincial bureaus covering 18 major tax categories and 10+ local surcharges.</p>
-                  <a href="products.html#enterprise-china">Details →</a>
-                </article>
-                <article class="card card-interactive">
-                  <span class="tag tag-blue">40+ Risk Metrics</span>
-                  <h3>Smart Tax Risk Control</h3>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary);">OECD-aligned pre-filing risk scoring, book-tax variance alerts, and automated self-inspection reports.</p>
-                  <a href="products.html#enterprise-china">Details →</a>
-                </article>
+          <div role="tabpanel" id="v2a-panel-2" aria-labelledby="v2a-tab-2" hidden="until-found">
+            <div class="v2-workbench">
+              <div>
+                <span class="v2-card-chip">China Enterprise Digitization</span>
+                <h3>36-Jurisdiction Group Tax Shared Platform</h3>
+                <p class="v2-workbench-lead">Unify subsidiary ledger extraction, automated accrual vouchers, and pre-filing risk governance across China.</p>
+                <ul class="v2-clean-list">
+                  <li>Direct automated filing across 36 provincial and municipal tax bureaus.</li>
+                  <li>Covers 18 major tax categories plus 10+ local surcharges and fees.</li>
+                  <li>40+ built-in OECD-aligned risk indicators detecting book-tax variances early.</li>
+                </ul>
+                <a class="v2-btn v2-btn-primary v2-btn-sm" href="products.html#enterprise-china">Explore Group FSSC →</a>
+              </div>
+              <div class="v2-console-slice">
+                <div class="v2-console-head">
+                  <span class="v2-console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>china-fssc-hub · 36-bureaus</span>
+                </div>
+                <div class="v2-console-rows">
+                  <div class="v2-console-row"><code>COVERAGE · 36 Provincial Bureaus</code><span class="v2-status-ok">CONNECTED</span></div>
+                  <div class="v2-console-row"><code>TAX SCOPE · 18 Taxes + 10+ Surcharges</code><span class="v2-status-ok">AUTOMATED</span></div>
+                  <div class="v2-console-row"><code>AUDIT · 40+ Pre-Filing Risk Rules</code><span class="v2-status-ok">0 ALERTS</span></div>
+                </div>
               </div>
             </div>
+          </div>
 
-            <div role="tabpanel" id="home-panel-api" aria-labelledby="home-tab-api" class="tab-panel" hidden="until-found">
-              <div class="grid-3">
-                <article class="card card-interactive">
-                  <span class="tag tag-blue">Leqi + Tax-Control</span>
-                  <h3>China Digital E-Invoice APIs</h3>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary);">7 core Leqi capabilities &amp; 43 functions packaged into backward-compatible REST APIs and RPA channels.</p>
-                  <a href="products.html#api-data">Details →</a>
-                </article>
-                <article class="card card-interactive">
-                  <span class="tag tag-blue">Full Lifecycle</span>
-                  <h3>Input &amp; Output Invoice APIs</h3>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary);">Automated verification, duplicate checks, deduction matching, and multi-channel digital invoice delivery.</p>
-                  <a href="products.html#api-data">Details →</a>
-                </article>
-                <article class="card card-interactive">
-                  <span class="tag tag-blue">38 Workflows</span>
-                  <h3>Export Tax Rebate Service</h3>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary);">Customs declaration extraction, FX &amp; invoice matching, and electronic filing across 12 functional modules.</p>
-                  <a href="products.html#api-data">Details →</a>
-                </article>
+          <div role="tabpanel" id="v2a-panel-3" aria-labelledby="v2a-tab-3" hidden="until-found">
+            <div class="v2-workbench">
+              <div>
+                <span class="v2-card-chip">API &amp; Trade Automation</span>
+                <h3>China Leqi Gateway &amp; Export Rebate Workflows</h3>
+                <p class="v2-workbench-lead">Integrate Golden Tax Phase IV capabilities and customs-to-rebate matching without rewriting legacy ERPs.</p>
+                <ul class="v2-clean-list">
+                  <li>7 core Leqi capabilities and 43 standardized REST APIs with RPA fallback.</li>
+                  <li>38 automated export tax rebate workflows spanning 12 functional modules.</li>
+                  <li>Payment-to-invoice issuance and full input/output lifecycle verification.</li>
+                </ul>
+                <a class="v2-btn v2-btn-primary v2-btn-sm" href="products.html#api-data">Inspect API Suite →</a>
+              </div>
+              <div class="v2-console-slice">
+                <div class="v2-console-head">
+                  <span class="v2-console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>leqi-dual-channel · export-rebate</span>
+                </div>
+                <div class="v2-console-rows">
+                  <div class="v2-console-row"><code>LEQI · 7 Capabilities / 43 Functions</code><span class="v2-status-ok">DUAL-MODE</span></div>
+                  <div class="v2-console-row"><code>EXPORT · Customs + FX + Invoice Match</code><span class="v2-status-ok">38 FLOWS</span></div>
+                  <div class="v2-console-row"><code>CONNECTOR · Jlinker ERP Adapter</code><span class="v2-status-ok">ACTIVE</span></div>
+                </div>
               </div>
             </div>
+          </div>
 
-            <div role="tabpanel" id="home-panel-data" aria-labelledby="home-tab-data" class="tab-panel" hidden="until-found">
-              <div class="grid-2">
-                <article class="card card-interactive">
-                  <span class="tag tag-blue">AI + NLP</span>
-                  <h3>Global AI Tax Knowledge Base</h3>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary);">Automated regulatory ingestion, multilingual Q&amp;A citing official statutes, and policy-change risk alerts.</p>
-                  <a href="products.html#ai-knowledge">Details →</a>
-                </article>
-                <article class="card card-interactive">
-                  <span class="tag tag-blue">Finance &amp; Credit</span>
-                  <h3>Integrated Financial &amp; Tax Data Platform</h3>
-                  <p style="font-size: 0.9rem; color: var(--text-secondary);">Authorized invoice, tax return, and bank data aggregation supporting banking &amp; supply-chain due diligence.</p>
-                  <a href="products.html#api-data">Details →</a>
-                </article>
+          <div role="tabpanel" id="v2a-panel-4" aria-labelledby="v2a-tab-4" hidden="until-found">
+            <div class="v2-workbench">
+              <div>
+                <span class="v2-card-chip">Cross-Border Data Security</span>
+                <h3>Three-Tier Sovereign Data Residency Vault</h3>
+                <p class="v2-workbench-lead">Balance local data-residency statutes with headquarters visibility through isolated storage tiers.</p>
+                <ul class="v2-clean-list">
+                  <li>Tier 1 In-Country Node: Raw invoices stay inside sovereign regulatory borders.</li>
+                  <li>Tier 2 Regional Hub &amp; Tier 3 HQ Cockpit: Desensitized compliance telemetry only.</li>
+                  <li>Backed by 11 ISO certifications, CMMI Level 5, and China MLPS Level 3.</li>
+                </ul>
+                <a class="v2-btn v2-btn-primary v2-btn-sm" href="solutions.html#framework-heading">Architecture Blueprint →</a>
+              </div>
+              <div class="v2-console-slice">
+                <div class="v2-console-head">
+                  <span class="v2-console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>sovereign-vault · iso-27001-27701</span>
+                </div>
+                <div class="v2-console-rows">
+                  <div class="v2-console-row"><code>TIER 1 · In-Country Raw Invoice Store</code><span class="v2-status-ok">ISOLATED</span></div>
+                  <div class="v2-console-row"><code>TIER 2/3 · Regional &amp; HQ Summary Ledger</code><span class="v2-status-ok">MASKED</span></div>
+                  <div class="v2-console-row"><code>CERTS · 11 ISO + CMMI-5 + MLPS-3</code><span class="v2-status-ok">VERIFIED</span></div>
+                </div>
               </div>
             </div>
           </div>
@@ -320,131 +411,120 @@
       </div>
     </section>
 
-    <!-- Band 3: White Solutions Showcase with Signature Bright-Blue Vertical Cards (mirroring .plan-list) -->
-    <section class="section" aria-labelledby="solutions-heading">
-      <div class="container">
-        <div class="section-head section-head-center">
-          <h2 id="solutions-heading">Comprehensive, Intelligent Industry Solutions</h2>
-          <p>
-            End-to-end tax governance blueprints and anonymized sector rollouts built on verified international standards.
+    <!-- Section 4: Anonymized Global Rollouts & Executive CTA -->
+    <section class="v2-section-alt" aria-labelledby="rollouts-heading">
+      <div class="v2-container">
+        <div class="v2-section-header">
+          <div>
+            <span class="v2-kicker">Enterprise Proven · <span class="v2-tbd">Client Logos TBD</span></span>
+            <h2 id="rollouts-heading">Representative Multinational Deployments</h2>
+          </div>
+          <p class="v2-section-sub">
+            Anonymized sector implementations documented in existing solution materials pending formal English brand authorization.
           </p>
         </div>
 
-        <div class="blue-solutions-grid">
-          <article class="blue-plan-card">
-            <h3>Multinational Global Tax Governance</h3>
-            <ul class="blue-plan-links">
-              <li><a href="solutions.html#framework-heading">1+2+N &amp; G-A-I-L Framework <span>&gt;</span></a></li>
-              <li><a href="solutions.html#framework-heading">3-Tier Data Residency Vault <span>&gt;</span></a></li>
-              <li><a href="solutions.html#roadmap">5-Step Overseas Roadmap <span>&gt;</span></a></li>
-              <li><a href="products.html#direct-tax">BEPS 2.0 Pillar Two &amp; CbCR <span>&gt;</span></a></li>
-            </ul>
+        <div class="v2-rollout-grid" style="margin-bottom: 3.5rem;">
+          <article class="v2-rollout-item">
+            <div class="v2-rollout-metric">5 APAC + HK</div>
+            <h3>Clean Energy Conglomerate</h3>
+            <p>Unified regional VAT/GST compliance and Hong Kong group tax reporting under a single governance hub.</p>
           </article>
 
-          <article class="blue-plan-card">
-            <h3>Group Enterprise Tax Sharing</h3>
-            <ul class="blue-plan-links">
-              <li><a href="solutions.html#use-cases">36-Region Automated Filing <span>&gt;</span></a></li>
-              <li><a href="products.html#enterprise-china">All-Tax Accrual &amp; Vouchers <span>&gt;</span></a></li>
-              <li><a href="products.html#enterprise-china">Leqi Dual-Channel Access <span>&gt;</span></a></li>
-              <li><a href="products.html#enterprise-china">Group Tax Risk Cockpit <span>&gt;</span></a></li>
-            </ul>
+          <article class="v2-rollout-item">
+            <div class="v2-rollout-metric">11 Countries</div>
+            <h3>Global Smart Appliance Group</h3>
+            <p>Standardized multi-country indirect tax filings and automated ERP-to-return data pipelines across overseas subsidiaries.</p>
           </article>
 
-          <article class="blue-plan-card">
-            <h3>Cross-Border Commerce &amp; Banking</h3>
-            <ul class="blue-plan-links">
-              <li><a href="solutions.html#use-cases">Multi-Platform Order Invoicing <span>&gt;</span></a></li>
-              <li><a href="solutions.html#use-cases">FBA &amp; Overseas Warehouse Tax <span>&gt;</span></a></li>
-              <li><a href="solutions.html#use-cases">Banking &amp; Supply-Chain Data <span>&gt;</span></a></li>
-              <li><a href="products.html#api-data">Export Rebate Automation <span>&gt;</span></a></li>
-            </ul>
+          <article class="v2-rollout-item">
+            <div class="v2-rollout-metric">10 Countries</div>
+            <h3>Consumer Electronics Brand</h3>
+            <p>Connected cross-border e-commerce order streams to localized e-invoicing and statutory audit archiving.</p>
           </article>
+        </div>
 
-          <article class="blue-plan-card">
-            <h3>Anonymized Industry Practice <span class="tbd-badge" data-status="tbd" style="margin-inline-start: 0.25rem;">Logos TBD</span></h3>
-            <ul class="blue-plan-links">
-              <li><a href="solutions.html#use-cases">Energy Group (5 APAC + HK) <span>&gt;</span></a></li>
-              <li><a href="solutions.html#use-cases">Appliance Group (11 Countries) <span>&gt;</span></a></li>
-              <li><a href="solutions.html#use-cases">Electronics Brand (10 Countries) <span>&gt;</span></a></li>
-              <li><a href="about.html#certs-heading">OpenPeppol &amp; 11 ISO Certs <span>&gt;</span></a></li>
-            </ul>
-          </article>
+        <div class="v2-cta-band">
+          <div>
+            <h2>Ready to Modernize Cross-Border Tax Governance?</h2>
+            <p>Speak with our solution architects to map your ERP landscape, OpenPeppol readiness, and phased rollout plan.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; position: relative; z-index: 1;">
+            <a class="v2-btn v2-btn-primary" href="contact.html#consultation">Schedule Architecture Review</a>
+            <a class="v2-btn" style="background: rgba(255,255,255,0.12); color: #ffffff;" href="about.html#certs-heading">View 11 ISO &amp; Peppol Certs</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="site-logo">
-            <img src="assets/images/favicon.svg" alt="" width="34" height="34">
-            <span class="site-logo-text">
-              <span class="site-logo-name" style="color: #ffffff;">Jincai Digital <span class="tbd-badge" data-status="tbd">TBD</span></span>
-              <span class="site-logo-sub" style="color: #94a3b8;">Financial Intelligence Tax</span>
+  <!-- Clean Dark Enterprise Footer -->
+  <footer class="v2-footer">
+    <div class="v2-container">
+      <div class="v2-footer-grid">
+        <div>
+          <div class="v2-brand" style="color: #ffffff; margin-bottom: 0.85rem;">
+            <span class="v2-brand-mark" aria-hidden="true">JC</span>
+            <span class="v2-brand-copy">
+              <span class="v2-brand-name" style="color: #ffffff;">Jincai Digital <span class="v2-tbd">TBD</span></span>
+              <span class="v2-brand-sub" style="color: #94a3b8;">Global Tax Infrastructure</span>
             </span>
           </div>
-          <p style="font-size: 0.85rem; color: rgba(255,255,255,0.78);">
-            Enterprise financial &amp; tax digitization platform combining consulting, software engineering, and automated global compliance.
+          <p style="margin: 0; color: rgba(255,255,255,0.65); font-size: 0.84rem; max-width: 32ch;">
+            Enterprise financial and tax digitization combining advisory blueprints, AI engines, and global e-invoicing connectivity.
           </p>
         </div>
 
         <div>
-          <h3 class="footer-heading">Products</h3>
-          <ul class="footer-links">
+          <h3>Products</h3>
+          <ul>
             <li><a href="products.html#global-einvoicing">Global E-Invoicing</a></li>
-            <li><a href="products.html#indirect-tax">Global Indirect Tax</a></li>
+            <li><a href="products.html#indirect-tax">Indirect VAT / GST</a></li>
             <li><a href="products.html#direct-tax">Direct Tax &amp; BEPS 2.0</a></li>
-            <li><a href="products.html#enterprise-china">Enterprise Smart Tax</a></li>
-            <li><a href="products.html#api-data">Core Data APIs</a></li>
+            <li><a href="products.html#enterprise-china">China Smart Tax</a></li>
+            <li><a href="products.html#api-data">Leqi &amp; Data APIs</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">Solutions</h3>
-          <ul class="footer-links">
-            <li><a href="solutions.html#framework-heading">Multinational Tax Hub</a></li>
-            <li><a href="solutions.html#roadmap">Overseas Roadmap</a></li>
+          <h3>Solutions</h3>
+          <ul>
+            <li><a href="solutions.html#framework-heading">1+2+N Global Hub</a></li>
+            <li><a href="solutions.html#roadmap">5-Step Rollout</a></li>
             <li><a href="solutions.html#use-cases">E-Commerce &amp; Banking</a></li>
-            <li><a href="solutions.html#use-cases">Anonymized Cases</a></li>
+            <li><a href="solutions.html#use-cases">Anonymized Rollouts</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">Company</h3>
-          <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="about.html#certs-heading">Certifications</a></li>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">About Jincai</a></li>
+            <li><a href="about.html#certs-heading">Peppol &amp; ISO Certs</a></li>
             <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="contact.html#tbd-summary">Pending Items</a></li>
+            <li><a href="contact.html#tbd-summary">Pending Confirmations</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">Contact Channels</h3>
-          <ul class="footer-meta-list">
-            <li>Email: <span class="tbd-badge" data-status="tbd">EN Email TBD</span></li>
-            <li>Intl: <span class="tbd-badge" data-status="tbd">+86-10-53396982 / TBD</span></li>
-            <li>China Hotline: 400-678-3980</li>
-            <li>Beijing Direction Bldg A <span class="tbd-badge" data-status="tbd">Unit TBD</span></li>
+          <h3>Contact</h3>
+          <ul>
+            <li>Email: <span class="v2-tbd">EN Email TBD</span></li>
+            <li>Intl: <span class="v2-tbd">+86-10-53396982 / TBD</span></li>
+            <li>China: 400-678-3980</li>
+            <li>Beijing HQ <span class="v2-tbd">Unit TBD</span></li>
           </ul>
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <div class="footer-disclaimer">
-          <strong>Demo &amp; Compliance Disclaimer:</strong> This V1 English website is a demonstration prototype compiled from existing Chinese official materials and <code>www.jcsk100.com</code>. Unverified details are marked <em>Placeholder / TBD</em> and do not constitute formal tax, accounting, or legal advice.
-        </div>
-        <div class="footer-bottom-row">
-          <span>Copyright &copy; 2026 Jincai Digital Technology (Beijing) Information Technology Co., Ltd. <span class="tbd-badge" data-status="tbd">Entity TBD</span></span>
-          <span>China Origin Reference: 京ICP备2021024133号-1 ｜ 京公网安备11010602104688号</span>
-        </div>
+      <div class="v2-footer-bottom">
+        <span>&copy; 2026 Jincai Digital Technology (Beijing) Information Technology Co., Ltd. <span class="v2-tbd">Entity TBD</span> · Pure static frontend preview.</span>
+        <span>Origin Ref: 京ICP备2021024133号-1 · Demo Disclaimer: Not formal tax or legal advice.</span>
       </div>
     </div>
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/edition-switcher.js"></script>
 </body>
 </html>

@@ -384,8 +384,60 @@
     }
   }
 
+  function initPkDock() {
+    if (document.querySelector(".pk-switcher")) return;
+
+    var path = (window.location.pathname || "").toLowerCase();
+    var file = path.split("/").pop() || "index.html";
+    if (file === "") file = "index.html";
+
+    var editions = [
+      { id: "index.html", label: "A · Glacier Teal", shortLabel: "A · Teal", color: "#0284c7", match: file === "index.html" },
+      { id: "home-indigo.html", label: "B1 · Electric Indigo", shortLabel: "B1 · Indigo", color: "#635bff", match: file === "home-indigo.html" },
+      { id: "home-emerald.html", label: "B2 · Emerald Trust", shortLabel: "B2 · Emerald", color: "#10b981", match: file === "home-emerald.html" }
+    ];
+
+    var nav = document.createElement("nav");
+    nav.className = "pk-switcher";
+    nav.setAttribute("aria-label", "Homepage visual edition switcher");
+
+    var title = document.createElement("span");
+    title.className = "pk-switcher-label";
+    title.textContent = "Home Style PK:";
+    nav.appendChild(title);
+
+    editions.forEach(function (ed) {
+      var a = document.createElement("a");
+      a.href = ed.id;
+      if (ed.match) {
+        a.className = "is-active";
+        a.setAttribute("aria-current", "page");
+      }
+      var dot = document.createElement("span");
+      dot.className = "pk-swatch";
+      dot.style.backgroundColor = ed.color;
+      dot.setAttribute("aria-hidden", "true");
+
+      var txtFull = document.createElement("span");
+      txtFull.className = "pk-full";
+      txtFull.textContent = ed.label;
+
+      var txtShort = document.createElement("span");
+      txtShort.className = "pk-short";
+      txtShort.textContent = ed.shortLabel;
+
+      a.appendChild(dot);
+      a.appendChild(txtFull);
+      a.appendChild(txtShort);
+      nav.appendChild(a);
+    });
+
+    document.body.appendChild(nav);
+  }
+
   initNavbar();
   initTabs();
   initFilters();
   initContactForm();
+  initPkDock();
 })();
